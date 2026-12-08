@@ -1,6 +1,7 @@
 ---
 title: About
 main_class: prose
+image: portrait/about
 ---
 
 <header class='portrait-header'>

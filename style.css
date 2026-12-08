@@ -869,8 +869,13 @@ ul.posts {
         column-gap: 16pt;
     }
 
+    .portrait-header h1 {
+        line-height: 1.15;
+    }
+
     .portrait {
-        width: 7rem;
+        flex-shrink: 0;
+        width: min(10rem, 42%);
         margin: 0;
     }
 
