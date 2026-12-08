@@ -8,5 +8,15 @@
                 .cv-layout:has(#{{ id }}:target) a[href='#{{ id }}'] { color: var(--hl); border-color: var(--hl); }
             }
             {%- endfor %}
+            /* center handle triangle on the line */
+            {%- assign count = site.data.cv.sections.size %}
+            {%- assign upper = count | plus: 1 | divided_by: 2 %}
+            {%- assign lower = count | divided_by: 2 | plus: 1 %}
+            {%- if upper == lower %}
+            .cv-toc li:nth-child({{ upper }}) a::after { content: ''; top: 50%; }
+            {%- else %}
+            .cv-toc li:nth-child({{ upper }}) a::after { content: ''; top: 100%; }
+            .cv-toc li:nth-child({{ lower }}) a::after { content: ''; top: 0; }
+            {%- endif %}
             .cv-layout { timeline-scope: {% for section in site.data.cv.sections %}--{{ section.title | slugify }}{% unless forloop.last %}, {% endunless %}{% endfor %}; }
         </style>
