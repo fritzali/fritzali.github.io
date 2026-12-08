@@ -509,3 +509,68 @@ body {
         row-gap: 6pt;
     }
 }
+
+
+
+@page resume {
+    margin: 20mm;    /* margins of the PDF version */
+}
+
+@media print {
+    html:has(.resume) {
+        color-scheme: light;
+    }
+
+    /* colors of the PDF version */
+    body:has(.resume) {
+        --bg: white;
+        --fg: rgb(36 51 66);
+        --hl: rgb(47 115 182);
+        --ac: rgb(31 77 122);
+        --mu: rgb(182 191 201);
+        --w: min(42rem, 100%);    /* keep line breaks of the screen version */
+        font-weight: 400;
+    }
+
+    body:has(.resume) .navigation,
+    body:has(.resume) .scrollbar,
+    .cv-toc {
+        display: none;
+    }
+
+    .resume {
+        page: resume;
+        padding-top: 0;
+        zoom: 0.9;    /* body text near 11pt like the PDF version */
+    }
+
+    .cv a {
+        text-decoration: none;
+    }
+
+    .cv.contact li:has(a[href='/resume.pdf']) {
+        display: none;
+    }
+
+    .cv.contact .list li:has(+ li a[href='/resume.pdf'])::after {
+        content: none;
+    }
+
+    .cv .name {
+        margin-top: 0;
+    }
+
+    .cv .name,
+    .cv h3 {
+        color: var(--ac);
+    }
+
+    .cv h3,
+    .cv dt {
+        break-after: avoid;
+    }
+
+    .cv article {
+        break-inside: avoid;
+    }
+}
