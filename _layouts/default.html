@@ -14,5 +14,11 @@
         <main class='wrapper{% if page.main_class %} {{ page.main_class }}{% endif %}'>
             {{ content | strip }}
         </main>
+        <footer class='footer'>
+            <div class='container'>
+                <a href='/impressum/'{% if page.url == '/impressum/' %} aria-current='page'{% endif %}>Impressum</a>
+                <a href='/privacy/'{% if page.url == '/privacy/' %} aria-current='page'{% endif %}>Privacy</a>
+            </div>
+        </footer>
     </body>
 </html>

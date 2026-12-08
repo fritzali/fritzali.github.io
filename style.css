@@ -66,6 +66,9 @@ body {
     --end: 40pt;              /* space below the last element */
     background-color: var(--bg);
     color: var(--fg);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;    /* keep footer at the bottom of short pages */
 
     /* make child flush with screen */
     margin: 0;
@@ -77,6 +80,7 @@ body {
 .wrapper {
     padding-top: calc(var(--nav) + var(--gap));    /* vertical content offset */
     padding-bottom: var(--end);
+    flex-grow: 1;
     width: var(--w);
     margin: 0 auto;       /* horizontal centering */
 }
@@ -878,6 +882,37 @@ ul.posts {
     margin: 20mm;    /* margins of the PDF version */
 }
 
+.footer {
+    border-top: 1pt solid var(--ac);
+    font-size: 0.85em;
+}
+
+.footer .container {
+    display: flex;
+    justify-content: center;
+    gap: 16pt;
+    width: var(--w);
+    margin: 0 auto;
+    padding: 10pt 0;
+}
+
+.footer a {
+    color: var(--mu);
+    text-decoration: none;
+    transition: color 250ms ease;
+}
+
+.footer a:hover,
+.footer a[aria-current='page'] {
+    color: var(--hl);
+}
+
+.footer a[aria-current='page']:hover {
+    color: var(--hv);
+}
+
+
+
 @media print {
     html:has(.resume) {
         color-scheme: light;
@@ -896,6 +931,7 @@ ul.posts {
 
     body:has(.resume) .navigation,
     body:has(.resume) .scrollbar,
+    body:has(.resume) .footer,
     .cv-toc {
         display: none;
     }
