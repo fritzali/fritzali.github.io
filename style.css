@@ -800,6 +800,58 @@ ul.posts {
 
 
 
+.imprint {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    justify-content: center;
+    column-gap: min(48pt, 7vw);    /* narrower near the phone breakpoint */
+}
+
+.imprint h2 {
+    grid-column: 1 / -1;
+}
+
+.imprint h3 {
+    margin-top: 0.12em;    /* align cap height with the address */
+}
+
+.imprint p:first-child {
+    margin-top: 0;
+}
+
+
+
+.footer {
+    border-top: 1pt solid var(--ac);
+    font-size: 0.85em;
+}
+
+.footer .container {
+    display: flex;
+    justify-content: center;
+    gap: 16pt;
+    width: var(--w);
+    margin: 0 auto;
+    padding: 10pt 0;
+}
+
+.footer a {
+    color: var(--mu);
+    text-decoration: none;
+    transition: color 250ms ease;
+}
+
+.footer a:hover,
+.footer a[aria-current='page'] {
+    color: var(--hl);
+}
+
+.footer a[aria-current='page']:hover {
+    color: var(--hv);
+}
+
+
+
 @media (max-width: 680px) {
     body {
         --w: calc(100% - 24pt);
@@ -860,6 +912,14 @@ ul.posts {
     .cv .place {
         text-align: left;
     }
+
+    .imprint {
+        grid-template-columns: minmax(0, max-content);
+    }
+
+    .imprint h3 {
+        margin-top: 28pt;
+    }
 }
 
 @media (max-width: 374px) {
@@ -880,35 +940,6 @@ ul.posts {
 
 @page resume {
     margin: 20mm;    /* margins of the PDF version */
-}
-
-.footer {
-    border-top: 1pt solid var(--ac);
-    font-size: 0.85em;
-}
-
-.footer .container {
-    display: flex;
-    justify-content: center;
-    gap: 16pt;
-    width: var(--w);
-    margin: 0 auto;
-    padding: 10pt 0;
-}
-
-.footer a {
-    color: var(--mu);
-    text-decoration: none;
-    transition: color 250ms ease;
-}
-
-.footer a:hover,
-.footer a[aria-current='page'] {
-    color: var(--hl);
-}
-
-.footer a[aria-current='page']:hover {
-    color: var(--hv);
 }
 
 
