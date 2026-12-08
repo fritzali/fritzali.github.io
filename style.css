@@ -36,7 +36,7 @@ a, a:visited {
 }
 
 [id] {
-    scroll-margin-top: calc(var(--nav) + 12pt);    /* keep anchor targets below navigation */
+    scroll-margin-top: calc(var(--nav) + var(--anchor));    /* keep anchor targets below navigation */
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -59,6 +59,8 @@ body {
     --mu: hsl(210 14% 55%);   /* muted color */
     --w: 70%;                 /* relative content width */
     --nav: 40pt;              /* navigation bar height */
+    --gap: 20pt;              /* content offset below navigation */
+    --anchor: 12pt;           /* anchor target offset below navigation */
     background-color: var(--bg);
     color: var(--fg);
 
@@ -70,7 +72,7 @@ body {
 
 
 .wrapper {
-    padding-top: calc(var(--nav) + 20pt);    /* vertical content offset */
+    padding-top: calc(var(--nav) + var(--gap));    /* vertical content offset */
     width: var(--w);
     margin: 0 auto;       /* horizontal centering */
 }
@@ -197,7 +199,7 @@ body {
     color: var(--hl);
     font-weight: 600;
     font-size: 1.15em;
-    margin: 24pt 0 8pt;
+    margin: var(--head) 0 8pt;
     padding-bottom: 3pt;
     border-bottom: 1pt solid var(--ac);
 }
@@ -280,7 +282,7 @@ body {
     font-weight: 400;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    margin: 24pt 0 6pt;
+    margin: var(--head) 0 6pt;
 }
 
 .cv.contact .list {
@@ -305,6 +307,8 @@ body {
 }
 
 .resume {
+    --head: 24pt;     /* space above headings */
+    --aside: 20pt;    /* distance between body and sidebar */
     container-type: inline-size;    /* size sidebar by available width */
 }
 
@@ -316,19 +320,19 @@ body {
     .cv-layout {
         display: grid;
         grid-template-columns: 42rem 1fr;
-        column-gap: 20pt;
+        column-gap: var(--aside);
     }
 
     .cv-toc {
         display: block;
         position: sticky;
-        top: calc(var(--nav) + 20pt);
+        top: calc(var(--nav) + var(--gap));
         align-self: start;
-        margin-top: 24pt;
+        margin-top: var(--head);    /* align with name */
     }
 
     .cv-end {
-        min-height: calc(100vh - var(--nav) - 12pt);    /* let last section scroll up to its anchor position */
+        min-height: calc(100vh - var(--nav) - var(--anchor));    /* let last section scroll up to its anchor position */
     }
 
     /* collapsed sidebar: center body, keep only the line */
@@ -344,7 +348,7 @@ body {
     .cv-layout:has(.cv-toggle:not(:checked)) .cv-toc {
         grid-column: 3;
         grid-row: 1;
-        margin-left: 20pt;
+        margin-left: var(--aside);
     }
 }
 
@@ -447,10 +451,10 @@ body {
 @supports (animation-timeline: view()) {
     .cv-toc a {
 
-        /* lit while section spans a line 20pt below navigation, 24pt heading gap included */
+        /* lit while section spans the line at sidebar top, heading space included */
         animation-name: toc-on;
         animation-timing-function: linear;
-        animation-range: cover calc(100vh - var(--nav) - 44pt) cover calc(100% - var(--nav) - 20pt);
+        animation-range: cover calc(100vh - var(--nav) - var(--gap) - var(--head)) cover calc(100% - var(--nav) - var(--gap));
     }
 }
 
