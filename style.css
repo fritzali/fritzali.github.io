@@ -48,7 +48,8 @@ a, a:visited {
 
 
 html {
-    color-scheme: dark;    /* dark scrollbars and browser controls */
+    color-scheme: dark;        /* dark scrollbars and browser controls */
+    scrollbar-gutter: stable;  /* keep layout width with or without scrollbar */
 }
 
 body {
