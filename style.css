@@ -770,6 +770,22 @@ ul.posts {
     background: hsl(210 15% 14%);
 }
 
+.section-head {
+    clear: both;    /* start below the portrait */
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 32pt 0 0;
+}
+
+.section-head h3 {
+    margin: 0;
+}
+
+.section-head a {
+    font-size: 0.9em;
+}
+
 /* code highlighting classes from rouge */
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .sd { color: var(--mu); font-style: italic; }
 .highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .ow { color: var(--hl); }
@@ -789,7 +805,7 @@ ul.posts {
         grid-template-columns: 1fr;
     }
 
-    .about-header {
+    .portrait-header {
         display: flex;
         flex-direction: row-reverse;
         justify-content: space-between;

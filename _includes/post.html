@@ -1,0 +1,10 @@
+<a class='post' href='{{ include.post.url }}'>
+            <span class='text'>
+                <h3>{{ include.post.title }}</h3>
+                <span class='meta'><time datetime='{{ include.post.date | date: "%Y-%m-%d" }}'>{{ include.post.date | date: "%-d %B %Y" }}</time> · {{ include.post.author | default: site.data.contact.name }}</span>
+                {%- if include.post.description %}
+                <span class='summary'>{{ include.post.description }}</span>
+                {%- endif %}
+            </span>
+            {% if include.post.image %}{% include picture.html src=include.post.image alt='' sizes='9rem' %}{% else %}<span class='placeholder'></span>{% endif %}
+        </a>

@@ -1,0 +1,6 @@
+<a class='card' href='{{ include.project.url }}'>
+            {%- if include.project.image %}{% include picture.html src=include.project.image alt='' sizes='(max-width: 680px) calc(100vw - 24pt), 21rem' %}{% else %}<span class='placeholder'></span>{% endif %}
+            <h3>{{ include.project.title }}</h3>
+            <p class='meta'>{{ include.project.period }} · {{ include.project.place }}</p>
+            <p>{{ include.project.description }}</p>
+        </a>

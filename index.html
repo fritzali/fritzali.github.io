@@ -1,8 +1,33 @@
 ---
+main_class: prose
 ---
-<h1><b>Fritz&nbsp;Ali</b>&nbsp;Agildere</h1>
-<p>
-    Welcome! My name is Fritz Ali Agildere, I study physics with a special interest in astronomy and cosmology, but
-    regularly get distracted by various other topics. On this blog, I plan to document my work, organize my thoughts
-    and learn some basic webdesign in the process.
-</p>
+<header class='portrait-header'>
+    <div class='portrait'>{% if page.image %}{% include picture.html src=page.image alt='Portrait of Fritz Ali Agildere' sizes='11rem' %}{% else %}<span class='placeholder'></span>{% endif %}</div>
+    <h1><b>Fritz&nbsp;Ali</b>&nbsp;Agildere</h1>
+</header>
+<p>Welcome! I’m a master’s student in astrophysics who simulates fluids, plasmas and galaxies, and regularly gets distracted by everything else. Here I collect my <a href='/projects/'>projects</a>, write about whatever caught my interest and keep my <a href='/resume/'>résumé</a>. More <a href='/about/'>about me</a>.</p>
+<div class='section-head'>
+    <h3>Recent Projects</h3>
+    <a href='/projects/'>All Projects</a>
+</div>
+<ul class='cards'>
+    {%- assign projects = site.projects | sort: 'start' | reverse %}
+    {%- for project in projects limit: 2 %}
+    <li>
+        {% include card.html project=project %}
+    </li>
+    {%- endfor %}
+</ul>
+{%- if site.posts.size > 0 %}
+<div class='section-head'>
+    <h3>Recent Posts</h3>
+    <a href='/blog/'>All Posts</a>
+</div>
+<ul class='posts'>
+    {%- for post in site.posts limit: 3 %}
+    <li>
+        {% include post.html post=post %}
+    </li>
+    {%- endfor %}
+</ul>
+{%- endif %}

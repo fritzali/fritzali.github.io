@@ -3,7 +3,7 @@ title: About
 main_class: prose
 ---
 
-<header class='about-header'>
+<header class='portrait-header'>
     <div class='portrait'>{% if page.image %}{% include picture.html src=page.image alt='Portrait of Fritz Ali Agildere' sizes='11rem' %}{% else %}<span class='placeholder'></span>{% endif %}</div>
     <h2>About</h2>
 </header>
