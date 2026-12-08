@@ -1,4 +1,4 @@
-.PHONY: build serve quiet kill
+.PHONY: build serve quiet kill math
 
 build:
 	jekyll build
@@ -11,3 +11,6 @@ quiet:
 
 kill:
 	pkill -f "jekyll serve"
+
+math:
+	python3 source/math/render.py

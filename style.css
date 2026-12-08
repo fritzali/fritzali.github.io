@@ -635,6 +635,20 @@ body {
     margin: 10pt 0 0;
 }
 
+.math {
+    overflow: visible;
+}
+
+.math-display {
+    margin: 12pt 0;
+    text-align: center;
+    overflow-x: auto;    /* scroll long formulas on narrow screens */
+}
+
+.math-missing {
+    color: hsl(0 70% 65%);
+}
+
 /* code highlighting classes from rouge */
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .sd { color: var(--mu); font-style: italic; }
 .highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .ow { color: var(--hl); }
