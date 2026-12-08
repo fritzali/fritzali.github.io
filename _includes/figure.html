@@ -1,16 +1,5 @@
-{%- assign image = site.data.images[include.src] -%}
-{%- assign path = '/assets/images/' | append: include.src -%}
-{%- assign sizes = '(max-width: 680px) calc(100vw - 24pt), min(42rem, 70vw)' -%}
 <figure>
-{%- if image == nil -%}
-<code class='missing'>{{ include.src | escape }}</code>
-{%- elsif image.format == 'svg' -%}
-<img src='{{ path }}.svg' alt='{{ include.alt | escape }}' width='{{ image.width }}' height='{{ image.height }}' loading='lazy'>
-{%- else -%}
-{%- capture avif -%}{% for w in image.widths %}{{ path }}-{{ w }}.avif {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}{%- endcapture -%}
-{%- capture fallback -%}{% for w in image.widths %}{{ path }}-{{ w }}.{{ image.format }} {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}{%- endcapture -%}
-<picture><source type='image/avif' srcset='{{ avif }}' sizes='{{ sizes }}'><img src='{{ path }}-{{ image.widths.first }}.{{ image.format }}' srcset='{{ fallback }}' sizes='{{ sizes }}' alt='{{ include.alt | escape }}' width='{{ image.width }}' height='{{ image.height }}' loading='lazy' decoding='async'></picture>
-{%- endif -%}
+{%- include picture.html src=include.src alt=include.alt -%}
 {%- if include.caption -%}
 <figcaption>{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
 {%- endif -%}

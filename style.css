@@ -650,6 +650,58 @@ body {
     color: hsl(0 70% 65%);
 }
 
+ul.cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28pt 20pt;
+    margin: 16pt 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cards .card {
+    color: var(--fg);
+    display: block;
+}
+
+.cards .card:hover {
+    color: var(--fg);
+}
+
+.card img,
+.card .placeholder {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;    /* crop every picture to the same shape */
+    border-radius: 4pt;
+    background: hsl(210 15% 14%);
+}
+
+.card h3 {
+    transition: color 250ms ease;
+    color: var(--hl);
+    font-size: 1.05em;
+    font-weight: 600;
+    margin: 10pt 0 2pt;
+}
+
+.card:hover h3 {
+    color: var(--hv);
+}
+
+.card .meta {
+    color: var(--mu);
+    font-size: 0.85em;
+    margin: 0 0 4pt;
+}
+
+.card p {
+    font-size: 0.95em;
+    margin: 0;
+}
+
 /* code highlighting classes from rouge */
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .sd { color: var(--mu); font-style: italic; }
 .highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .ow { color: var(--hl); }
@@ -663,6 +715,10 @@ body {
 @media (max-width: 680px) {
     body {
         --w: calc(100% - 24pt);
+    }
+
+    ul.cards {
+        grid-template-columns: 1fr;
     }
 
     .navigation .container {

@@ -4,7 +4,9 @@ layout: default
 <article class='prose'>
     <header class='article-header'>
         <h2>{{ page.title }}</h2>
-        <p class='meta'><time datetime='{{ page.date | date: "%Y-%m-%d" }}'>{{ page.date | date: "%-d %B %Y" }}</time> · {{ page.author | default: site.data.contact.name }}</p>
+        <p class='meta'>
+            {%- if page.period %}{{ page.period }}{% else %}<time datetime='{{ page.date | date: "%Y-%m-%d" }}'>{{ page.date | date: "%-d %B %Y" }}</time>{% endif %}
+            {%- if page.place %} · {{ page.place }}{% endif %} · {{ page.author | default: site.data.contact.name }}</p>
         {%- if page.description %}
         <p class='summary'>{{ page.description }}</p>
         {%- endif %}

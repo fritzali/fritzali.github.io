@@ -1,4 +1,18 @@
 ---
 title: Projects
+main_class: prose
 ---
 <h2>Projects</h2>
+<ul class='cards'>
+    {%- assign projects = site.projects | sort: 'start' | reverse %}
+    {%- for project in projects %}
+    <li>
+        <a class='card' href='{{ project.url }}'>
+            {%- if project.image %}{% include picture.html src=project.image alt='' sizes='(max-width: 680px) calc(100vw - 24pt), 21rem' %}{% else %}<span class='placeholder'></span>{% endif %}
+            <h3>{{ project.title }}</h3>
+            <p class='meta'>{{ project.period }} · {{ project.place }}</p>
+            <p>{{ project.description }}</p>
+        </a>
+    </li>
+    {%- endfor %}
+</ul>

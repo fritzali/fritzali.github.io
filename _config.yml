@@ -1,11 +1,21 @@
 title: Fritz Agildere
 
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
 defaults:
   - scope:
       path: ''
       type: pages
     values:
       layout: default
+  - scope:
+      path: ''
+      type: projects
+    values:
+      layout: article
 
 exclude:
   - CLAUDE.md
