@@ -75,11 +75,38 @@ To connect a **GitHub Pages** site with an [**INWX**](https://www.inwx.com/en) h
    |      | AAAA  |      | 2606:50c0:8002::153 | 3600 |
    |      | AAAA  |      | 2606:50c0:8003::153 | 3600 |
 
+   Delete the parking entries **INWX** creates by default, which are **A** records pointing to `185.181.104.242` for the domain itself, for `www` and
+   for the `*` wildcard. Otherwise some visitors reach the **INWX** parking page, and **GitHub** cannot include the bare domain in its certificate.
    The **SOA** entry is provided by **INWX** so that no changes are needed here.
 
-2. Navigate to the repository **Settings** under the **Pages** header and add your **Custom Domain** `www.fritzali.de` into the respective field and save.
-3. After all checks have passed and a certificate has been issued, you can select **Enforce HTTPS** to disable **HTTP** connections altogether.
-4. If it has not happened automatically, create a `CNAME` file that just contains the domain string in your repository.
-5. Keep in mind that these changes might take a while to propagate, so stay patient and wait before trying to change settings for troubleshooting purposes.
+3. Navigate to the repository **Settings** under the **Pages** header and add your **Custom Domain** `www.fritzali.de` into the respective field and save.
+4. After all checks have passed and a certificate has been issued, you can select **Enforce HTTPS** to disable **HTTP** connections altogether.
+5. If it has not happened automatically, create a `CNAME` file that just contains the domain string in your repository.
+6. Keep in mind that these changes might take a while to propagate, so stay patient and wait before trying to change settings for troubleshooting purposes.
 
    *Adapted from [Marcel Epp](https://www.marcelepp.de/posts/2024/12/github-pages-domain-aufschalten/).*
+
+### Forwarding
+
+To receive mail at `agildere@fritzali.de` all messages are forwarded to an existing inbox by a free [**ImprovMX**](https://improvmx.com) account. Replies are sent from whichever inbox receives them, since the free plan only forwards incoming mail.
+
+1. Register at **ImprovMX** and add the domain `fritzali.de` where you create the alias `agildere` with the current inbox as destination.
+   Remove the automatically generated wildcard, so that mail to random addresses is not forwarded.
+2. Sign in to the **INWX** web interface, navigate to the **Domain List** and access the **DNS** records via the gear icon. Remove any existing **MX** entries and add the following:
+
+   |  NAME  | TYPE | PRIO |                VALUE                 | TTL  |
+   | ------ | ---- | ---- | ------------------------------------ | ---- |
+   |        |  MX  |  10  |           mx1.improvmx.com           | 3600 |
+   |        |  MX  |  20  |           mx2.improvmx.com           | 3600 |
+   |        | TXT  |      | v=spf1 include:spf.improvmx.com ~all | 3600 |
+   | _dmarc | TXT  |      |          v=DMARC1; p=reject          | 3600 |
+
+   Only one **SPF** entry starting with `v=spf1` may exist. The **DMARC** entry tells receiving servers to reject forged mail claiming to come from the domain.
+   This is fine as long as no mail is sent from it. Loosen it to `p=none` before sending from the domain through a mail provider.
+
+3. Wait until the **ImprovMX** dashboard shows the domain as **Forwarding** with all records confirmed, then send test mails from different providers and
+   check that they arrive outside the spam folder.
+4. To change the destination later, for example when moving institutions, only the alias in the **ImprovMX** dashboard needs to be updated. The public address stays the same.
+
+   Mail from domains on the **Spamhaus** blocklist is rejected by **ImprovMX** as it would be by most mail servers.
+   If a sender reports a bounce mentioning **Spamhaus** only their domain administrators can request removal.
