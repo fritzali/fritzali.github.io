@@ -1,0 +1,1 @@
+Adapted from [Bootstrap Icons](https://icons.getbootstrap.com/) (MIT licence, Copyright (c) 2019-2024 The Bootstrap Authors) and the ORCID icon of [Simple Icons](https://simpleicons.org/) (CC0): glyphs scaled and cut out of solid discs of equal size.

@@ -458,6 +458,36 @@ body {
     }
 }
 
+.contact-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contact-list li {
+    margin: 8pt 0;
+}
+
+.contact-list a {
+    transition: color 250ms ease;
+    color: var(--fg);
+    display: inline-flex;
+    align-items: center;
+    column-gap: 10pt;
+    text-decoration: none;
+}
+
+.contact-list a:hover {
+    color: var(--hl);
+}
+
+.icon {
+    width: 1.25em;
+    height: 1.25em;
+    flex: none;    /* same size for every icon */
+}
+
+
 
 
 @media (max-width: 680px) {

@@ -1,6 +1,31 @@
 name: Fritz Ali Agildere
 links:
-  - "[fritz.agildere@udo.edu](mailto:fritz.agildere@udo.edu)"
-  - "[+49 1575 2011899](tel:+4915752011899)"
-  - "[Rome, Italy](https://www.openstreetmap.org/search?query=rome,italy)"
-  - "[github.com/fritzali](https://github.com/fritzali)"
+  - text: fritz.agildere@udo.edu
+    url: mailto:fritz.agildere@udo.edu
+    icon: email
+    show: [cv, contact]
+  - text: +49 1575 2011899
+    url: tel:+4915752011899
+    show: [cv]
+  - text: Rome, Italy
+    url: https://www.openstreetmap.org/search?query=rome,italy
+    show: [cv]
+  - text: Department of Physics, University of Rome Tor Vergata, Rome, Italy
+    url: https://www-en.fisica.uniroma2.it/
+    icon: location
+    show: [contact]
+  - text: orcid.org/0009-0007-6155-2756
+    label: ORCİD
+    url: https://orcid.org/0009-0007-6155-2756
+    icon: orcid
+    show: [contact]
+  - text: github.com/fritzali
+    label: GitHub
+    url: https://github.com/fritzali
+    icon: github
+    show: [cv, contact]
+  - text: linkedin.com/in/fritz-ali-agildere
+    label: LinkedIn
+    url: https://www.linkedin.com/in/fritz-ali-agildere/
+    icon: linkedin
+    show: [contact]

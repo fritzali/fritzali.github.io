@@ -1,5 +1,12 @@
 <section class='cv contact'>
                 <h1 class='name'>{{ site.data.contact.name }}</h1>
-                {%- assign links = site.data.contact.links | push: '[PDF CV](/resume.pdf)' %}
+                {%- assign links = '' | split: '' %}
+                {%- for link in site.data.contact.links %}
+                {%- if link.show contains 'cv' %}
+                {%- assign item = '[' | append: link.text | append: '](' | append: link.url | append: ')' %}
+                {%- assign links = links | push: item %}
+                {%- endif %}
+                {%- endfor %}
+                {%- assign links = links | push: '[PDF CV](/resume.pdf)' %}
                 {% include cv/list.html items=links %}
             </section>
