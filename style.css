@@ -753,6 +753,23 @@ ul.posts {
     background: hsl(210 15% 14%);
 }
 
+.portrait {
+    float: right;
+    width: 11rem;
+    margin: 6pt 0 12pt 24pt;
+}
+
+.portrait img,
+.portrait .placeholder {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 4pt;
+    background: hsl(210 15% 14%);
+}
+
 /* code highlighting classes from rouge */
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .sd { color: var(--mu); font-style: italic; }
 .highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .ow { color: var(--hl); }
@@ -770,6 +787,19 @@ ul.posts {
 
     ul.cards {
         grid-template-columns: 1fr;
+    }
+
+    .about-header {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        align-items: last baseline;    /* picture bottom on the heading baseline */
+        column-gap: 16pt;
+    }
+
+    .portrait {
+        width: 7rem;
+        margin: 0;
     }
 
     .posts .post {

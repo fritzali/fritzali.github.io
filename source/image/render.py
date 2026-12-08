@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Convert images in source/image/originals to web sizes in assets/images, listed in _data/images.json."""
+"""Convert images in source/image/originals to web sizes in assets/images, listed in _data/images.json.
+
+Images whose original is missing are kept unless --prune is given, so a fresh clone without originals loses nothing."""
 import hashlib, json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -55,6 +57,7 @@ def convert(path, key):
 
 def main():
     full = '--all' in sys.argv
+    prune = '--prune' in sys.argv
     old = json.loads(DATA.read_text()) if DATA.exists() else {}
     data, made, failed, skipped = {}, 0, [], []
     for path in sorted(ORIGINALS.rglob('*')) if ORIGINALS.exists() else []:
@@ -77,12 +80,17 @@ def main():
             info, files = convert(path, key)
         except subprocess.CalledProcessError as e:
             failed.append(f'{key}: {e.stderr.strip().splitlines()[-1] if e.stderr.strip() else e}')
+            if entry:
+                data[key] = entry
             continue
         info['source'] = digest(path)
         info['files'] = [f.relative_to(ASSETS).as_posix() for f in files]
         data[key] = info
         made += 1
         print(f'  {key}: {info["width"]}×{info["height"]} {info["format"]}')
+    orphans = sorted(set(old) - set(data))
+    if not prune:
+        data.update({key: old[key] for key in orphans})
     keep = {ASSETS / f for entry in data.values() for f in entry['files']}
     removed = 0
     for entry in old.values():
@@ -92,6 +100,8 @@ def main():
                 removed += 1
     DATA.write_text(json.dumps(dict(sorted(data.items())), indent=1) + '\n')
     print(f'wrote {DATA.relative_to(ROOT)}: {len(data)} images, {made} converted, {removed} old files removed')
+    if orphans and not prune:
+        print(f'  kept {len(orphans)} images without originals, run with --prune to remove them: {", ".join(orphans)}')
     for message in skipped + failed:
         print(f'  {message}')
     return 1 if failed else 0
