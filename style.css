@@ -55,6 +55,7 @@ body {
     --bg: hsl(210 15% 9.5%);  /* background color */
     --fg: hsl(210 15% 94%);   /* foreground color */
     --hl: hsl(210 59% 62%);   /* highlight color */
+    --hv: hsl(210 59% 52%);   /* hover color */
     --ac: hsl(210 59% 30%);   /* accent color */
     --mu: hsl(210 14% 55%);   /* muted color */
     --w: 70%;                 /* relative content width */
@@ -160,6 +161,10 @@ body {
 
 .navigation .container a[aria-current='page'] {
     color: var(--hl);    /* highlight current parent directory */
+}
+
+.navigation .container a[aria-current='page']:hover {
+    color: var(--hv);
 }
 
 @keyframes grow {
@@ -296,6 +301,15 @@ body {
 
 .cv.contact a {
     white-space: nowrap;
+}
+
+.cv a {
+    transition: color 250ms ease;
+    text-decoration: none;
+}
+
+.cv a:hover {
+    color: var(--hv);
 }
 
 .cv.updated {
@@ -470,7 +484,7 @@ body {
 
 .contact-list a {
     transition: color 250ms ease;
-    color: var(--fg);
+    color: var(--hl);
     display: inline-flex;
     align-items: center;
     column-gap: 10pt;
@@ -478,7 +492,7 @@ body {
 }
 
 .contact-list a:hover {
-    color: var(--hl);
+    color: var(--hv);
 }
 
 .icon {
@@ -572,10 +586,6 @@ body {
         page: resume;
         padding-top: 0;
         zoom: 0.9;    /* body text near 11pt like the PDF version */
-    }
-
-    .cv a {
-        text-decoration: none;
     }
 
     .cv.contact li:has(a[href='/resume.pdf']) {
