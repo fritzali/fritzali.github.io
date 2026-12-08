@@ -505,6 +505,146 @@ body {
 
 
 
+.prose {
+    max-width: 42rem;
+    margin: 0 auto;
+    font-weight: 350;
+    line-height: 1.6;
+}
+
+.prose h2,
+.prose h3 {
+    line-height: 1.25;
+}
+
+.prose h3 {
+    color: var(--hl);
+    font-weight: 600;
+    font-size: 1.15em;
+    margin: 28pt 0 8pt;
+}
+
+.prose a {
+    transition: color 250ms ease;
+    text-decoration: none;
+}
+
+.prose a:hover {
+    color: var(--hv);
+}
+
+.prose ul,
+.prose ol {
+    padding-left: 1.5em;
+}
+
+.prose li {
+    margin: 3pt 0;
+}
+
+.prose blockquote {
+    color: var(--mu);
+    font-style: italic;
+    margin: 16pt 0;
+    padding-left: 14pt;
+    border-left: 3pt solid var(--ac);
+}
+
+.prose table {
+    font-size: 0.9em;
+    border-collapse: collapse;
+    margin: 16pt 0;
+    border-top: 1pt solid var(--ac);
+    border-bottom: 1pt solid var(--ac);
+}
+
+.prose th,
+.prose td {
+    padding: 4pt 14pt 4pt 0;
+}
+
+.prose th {
+    font-weight: 600;
+    border-bottom: 1pt solid var(--ac);
+}
+
+.prose code {
+    font-family: ui-monospace, "DejaVu Sans Mono", monospace;
+    font-size: 0.875em;
+    background: hsl(210 15% 14%);
+    border-radius: 3pt;
+    padding: 1pt 4pt;
+}
+
+.prose pre {
+    line-height: 1.45;
+    background: hsl(210 15% 14%);
+    border-radius: 4pt;
+    padding: 10pt 14pt;
+    overflow-x: auto;
+}
+
+.prose pre code {
+    background: none;
+    padding: 0;
+}
+
+.prose figure {
+    margin: 20pt 0;
+}
+
+.prose figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4pt;
+}
+
+.prose figcaption {
+    color: var(--mu);
+    font-size: 0.85em;
+    margin-top: 6pt;
+}
+
+.prose .footnotes {
+    color: var(--mu);
+    font-size: 0.85em;
+    margin-top: 32pt;
+    border-top: 1pt solid var(--ac);
+}
+
+.article-header {
+    margin-bottom: 24pt;
+    padding-bottom: 16pt;
+    border-bottom: 1pt solid var(--ac);
+}
+
+.article-header h2 {
+    font-size: 1.75em;
+    margin: 0 0 6pt;
+}
+
+.article-header .meta {
+    color: var(--mu);
+    font-size: 0.9em;
+    margin: 0;
+}
+
+.article-header .summary {
+    font-style: italic;
+    margin: 10pt 0 0;
+}
+
+/* code highlighting classes from rouge */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .sd { color: var(--mu); font-style: italic; }
+.highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .ow { color: var(--hl); }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .se { color: hsl(150 30% 65%); }
+.highlight .m, .highlight .mf, .highlight .mi, .highlight .mh { color: hsl(30 60% 70%); }
+.highlight .nf, .highlight .nc { font-weight: 600; }
+
+
+
+
 @media (max-width: 680px) {
     body {
         --w: calc(100% - 24pt);

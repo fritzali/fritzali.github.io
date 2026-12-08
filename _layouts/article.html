@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article class='prose'>
+    <header class='article-header'>
+        <h2>{{ page.title }}</h2>
+        <p class='meta'><time datetime='{{ page.date | date: "%Y-%m-%d" }}'>{{ page.date | date: "%-d %B %Y" }}</time> · {{ page.author | default: site.data.contact.name }}</p>
+        {%- if page.description %}
+        <p class='summary'>{{ page.description }}</p>
+        {%- endif %}
+    </header>
+    {{ content }}
+</article>
