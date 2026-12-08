@@ -396,15 +396,17 @@ body {
     top: 0;
     bottom: 0;
     right: 100%;
-    border-left: 1pt solid;
+    border-left: 3pt solid;
     border-color: inherit;
+    transform: scaleX(0.25);    /* thin line, 1 of 4 pixels */
+    transform-origin: 100% 50%;
     visibility: visible;
-    transition: border-width 250ms ease;
+    transition: transform 250ms ease;
 }
 
 .cv-handle:hover ~ ul a::before,
 .cv-toggle:focus-visible ~ ul a::before {
-    border-left-width: 3pt;
+    transform: none;
 }
 
 .cv-toc a::after {
