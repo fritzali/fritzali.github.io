@@ -1,4 +1,6 @@
 <nav class='cv-toc'>
+                    <input class='cv-toggle' id='cv-toggle' type='checkbox' aria-label='Section list'>
+                    <label class='cv-handle' for='cv-toggle'></label>
                     <ul>
                         {%- for section in site.data.cv.sections %}
                         <li><a href='#{{ section.title | slugify }}'>{{ section.title }}</a></li>

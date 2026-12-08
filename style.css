@@ -328,8 +328,71 @@ body {
     }
 
     .cv-end {
-        min-height: calc(100vh - var(--nav) - 42pt);    /* let last section reach highlight range start */
+        min-height: calc(100vh - var(--nav) - 12pt);    /* let last section scroll up to its anchor position */
     }
+
+    /* collapsed sidebar: center body, keep only the line */
+    .cv-layout:has(.cv-toggle:not(:checked)) {
+        grid-template-columns: minmax(0, 1fr) 42rem minmax(0, 1fr);
+        column-gap: 0;
+    }
+
+    .cv-layout:has(.cv-toggle:not(:checked)) .cv-body {
+        grid-column: 2;
+    }
+
+    .cv-layout:has(.cv-toggle:not(:checked)) .cv-toc {
+        grid-column: 3;
+        grid-row: 1;
+        margin-left: 20pt;
+    }
+}
+
+.cv-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cv-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -14pt;
+    width: 20pt;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.cv-toc::before {
+
+    /* triangle handle, its base tucked under the thick line */
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -7pt;
+    width: 7pt;
+    height: 10pt;
+    background-color: var(--ac);
+    clip-path: polygon(0 50%, 5pt 0, 100% 0, 100% 100%, 5pt 100%);
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 250ms ease;
+}
+
+.cv-toc:has(.cv-toggle:checked)::before {
+    left: -1pt;
+    clip-path: polygon(0 0, 2pt 0, 100% 50%, 2pt 100%, 0 100%);
+}
+
+.cv-toc:has(.cv-handle:hover)::before,
+.cv-toc:has(.cv-toggle:focus-visible)::before {
+    opacity: 1;
+}
+
+.cv-toggle:not(:checked) ~ ul a {
+    visibility: hidden;
+    white-space: nowrap;    /* keep line length */
 }
 
 .cv-toc ul {
@@ -347,6 +410,26 @@ body {
     text-decoration: none;
     padding: 3pt 0 3pt 10pt;
     border-left: 1pt solid var(--ac);
+    position: relative;
+}
+
+.cv-toc a::before {
+
+    /* line segment, thickened toward the body on handle hover */
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 100%;
+    border-left: 1pt solid;
+    border-color: inherit;
+    visibility: visible;
+    transition: border-width 250ms ease;
+}
+
+.cv-handle:hover ~ ul a::before,
+.cv-toggle:focus-visible ~ ul a::before {
+    border-left-width: 3pt;
 }
 
 .cv-toc a:hover {
