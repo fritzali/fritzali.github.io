@@ -79,10 +79,10 @@ To connect a **GitHub Pages** site with an [**INWX**](https://www.inwx.com/en) h
    for the `*` wildcard. Otherwise some visitors reach the **INWX** parking page, and **GitHub** cannot include the bare domain in its certificate.
    The **SOA** entry is provided by **INWX** so that no changes are needed here.
 
-3. Navigate to the repository **Settings** under the **Pages** header and add your **Custom Domain** `www.fritzali.de` into the respective field and save.
-4. After all checks have passed and a certificate has been issued, you can select **Enforce HTTPS** to disable **HTTP** connections altogether.
-5. If it has not happened automatically, create a `CNAME` file that just contains the domain string in your repository.
-6. Keep in mind that these changes might take a while to propagate, so stay patient and wait before trying to change settings for troubleshooting purposes.
+2. Navigate to the repository **Settings** under the **Pages** header and add your **Custom Domain** `www.fritzali.de` into the respective field and save.
+3. After all checks have passed and a certificate has been issued, you can select **Enforce HTTPS** to disable **HTTP** connections altogether.
+4. If it has not happened automatically, create a `CNAME` file that just contains the domain string in your repository.
+5. Keep in mind that these changes might take a while to propagate, so stay patient and wait before trying to change settings for troubleshooting purposes.
 
    *Adapted from [Marcel Epp](https://www.marcelepp.de/posts/2024/12/github-pages-domain-aufschalten/).*
 
