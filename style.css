@@ -326,6 +326,10 @@ body {
         align-self: start;
         margin-top: 24pt;
     }
+
+    .cv-end {
+        min-height: calc(100vh - var(--nav) - 42pt);    /* let last section reach highlight range start */
+    }
 }
 
 .cv-toc ul {

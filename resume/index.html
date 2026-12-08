@@ -8,9 +8,14 @@ head_includes:
     <div class='cv-body'>
         {% include cv/contact.html %}
         {%- for section in site.data.cv.sections %}
+        {%- unless forloop.last %}
         {% include cv/section.html section=section %}
+        {%- endunless %}
         {%- endfor %}
-        <p class='cv updated'>Last Updated: {{ site.data.cv.updated }}</p>
+        <div class='cv-end'>
+            {% include cv/section.html section=site.data.cv.sections.last %}
+            <p class='cv updated'>Last Updated: {{ site.data.cv.updated }}</p>
+        </div>
     </div>
     {% include cv/toc.html %}
 </div>
