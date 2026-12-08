@@ -1,1 +1,20 @@
-{}
+{
+ "blog/website/pipeline": {
+  "width": 672,
+  "height": 250,
+  "format": "svg",
+  "source": "57c9fba86fde",
+  "files": [
+   "blog/website/pipeline.svg"
+  ]
+ },
+ "blog/website/preview": {
+  "width": 600,
+  "height": 400,
+  "format": "svg",
+  "source": "b1df1f7861be",
+  "files": [
+   "blog/website/preview.svg"
+  ]
+ }
+}

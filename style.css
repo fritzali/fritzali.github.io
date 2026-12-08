@@ -679,7 +679,8 @@ ul.cards {
     background: hsl(210 15% 14%);
 }
 
-.card h3 {
+.card h3,
+.post h3 {
     transition: color 250ms ease;
     color: var(--hl);
     font-size: 1.05em;
@@ -687,19 +688,67 @@ ul.cards {
     margin: 10pt 0 2pt;
 }
 
-.card:hover h3 {
+.card:hover h3,
+.post:hover h3 {
     color: var(--hv);
 }
 
-.card .meta {
+.card .meta,
+.post .meta {
     color: var(--mu);
     font-size: 0.85em;
     margin: 0 0 4pt;
 }
 
-.card p {
+.card p,
+.post .summary {
     font-size: 0.95em;
     margin: 0;
+}
+
+ul.posts {
+    display: grid;
+    gap: 0;
+    margin: 16pt 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.posts .post {
+    color: var(--fg);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 9rem;
+    column-gap: 18pt;
+    align-items: center;
+    padding: 14pt 0;
+}
+
+.posts li + li .post {
+    border-top: 1pt solid var(--ac);
+}
+
+.posts .post:hover {
+    color: var(--fg);
+}
+
+.post .meta,
+.post .summary {
+    display: block;
+}
+
+.post h3 {
+    margin-top: 0;
+}
+
+.post img,
+.post .placeholder {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 4pt;
+    background: hsl(210 15% 14%);
 }
 
 /* code highlighting classes from rouge */
@@ -719,6 +768,15 @@ ul.cards {
 
     ul.cards {
         grid-template-columns: 1fr;
+    }
+
+    .posts .post {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .post img,
+    .post .placeholder {
+        display: none;    /* text only on phones */
     }
 
     .navigation .container {

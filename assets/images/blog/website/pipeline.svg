@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 672 250' font-family='Inter, sans-serif' font-size='14' font-weight='350'>
+<defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0 0L10 5L0 10z' fill='hsl(210 59% 62%)'/></marker></defs>
+<g fill='none' stroke='hsl(210 59% 30%)' stroke-width='1.5'>
+<rect x='1' y='20' width='150' height='50' rx='5'/><rect x='1' y='100' width='150' height='50' rx='5'/><rect x='1' y='180' width='150' height='50' rx='5'/>
+<rect x='261' y='20' width='150' height='50' rx='5'/><rect x='261' y='100' width='150' height='50' rx='5'/>
+<rect x='541' y='20' width='130' height='210' rx='5'/>
+</g>
+<g fill='hsl(210 15% 94%)' text-anchor='middle'>
+<text x='76' y='50'>LaTeX in pages</text><text x='76' y='130'>Image originals</text><text x='76' y='210'>Markdown, Liquid</text>
+<text x='336' y='50'>make math</text><text x='336' y='130'>make images</text>
+<text x='606' y='121'>Jekyll on</text><text x='606' y='139'>GitHub</text>
+</g>
+<g fill='hsl(210 14% 55%)' text-anchor='middle' font-size='12'>
+<text x='206' y='38'>latex, dvisvgm</text><text x='206' y='118'>ImageMagick</text>
+<text x='476' y='38'>_data/math.json</text><text x='476' y='118'>assets/images</text><text x='346' y='198'>CSS, data, layouts</text>
+</g>
+<g stroke='hsl(210 59% 62%)' stroke-width='1.5' fill='none' marker-end='url(#a)'>
+<path d='M151 45H259'/><path d='M151 125H259'/><path d='M411 45H539'/><path d='M411 125H539'/><path d='M151 205H539'/>
+</g>
+</svg>

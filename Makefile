@@ -4,10 +4,10 @@ build:
 	jekyll build
 
 serve:
-	jekyll serve --livereload --trace
+	jekyll serve --livereload --trace --drafts
 
 quiet:
-	jekyll serve --livereload --trace --quiet & disown
+	jekyll serve --livereload --trace --quiet --drafts & disown
 
 kill:
 	pkill -f "jekyll serve"
