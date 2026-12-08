@@ -12,6 +12,7 @@ exclude:
   - Makefile
   - README.md
   - source/icon/README.md
+  - source/image
   - source/math
   - source/resume/Makefile
   - source/resume/resume.tex

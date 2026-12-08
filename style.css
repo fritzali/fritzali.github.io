@@ -595,8 +595,9 @@ body {
 
 .prose figure img {
     display: block;
-    width: 100%;
+    max-width: 100%;
     height: auto;
+    margin: 0 auto;
     border-radius: 4pt;
 }
 
@@ -645,7 +646,7 @@ body {
     overflow-x: auto;    /* scroll long formulas on narrow screens */
 }
 
-.math-missing {
+.missing {    /* unrendered formula or image */
     color: hsl(0 70% 65%);
 }
 

@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Convert images in source/image/originals to web sizes in assets/images, listed in _data/images.json."""
+import hashlib, json, pathlib, re, subprocess, sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+ORIGINALS = ROOT / 'source' / 'image' / 'originals'
+ASSETS = ROOT / 'assets' / 'images'
+DATA = ROOT / '_data' / 'images.json'
+WIDTHS = (700, 1400)        # one column at normal and double pixel density
+PHOTO = {'.jpg', '.jpeg', '.tif', '.tiff', '.heic', '.webp'}
+GRAPHIC = {'.png'}
+SRGB = subprocess.run(['kpsewhich', 'sRGB.icc'], capture_output=True, text=True).stdout.strip()
+
+
+def magick(*args):
+    return subprocess.run(['magick', *map(str, args)], capture_output=True, text=True, check=True).stdout
+
+
+def digest(path):
+    return hashlib.sha1(path.read_bytes()).hexdigest()[:12]
+
+
+def svg_size(path):
+    text = path.read_text()
+    box = re.search(r'viewBox=["\']([^"\']+)["\']', text)
+    if box:
+        return [round(float(v)) for v in box.group(1).replace(',', ' ').split()[2:4]]
+    return [round(float(re.search(fr'{a}=["\']([\d.]+)', text).group(1))) for a in ('width', 'height')]
+
+
+def convert(path, key):
+    out = ASSETS / key
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if path.suffix.lower() == '.svg':
+        target = out.with_suffix('.svg')
+        target.write_text(path.read_text())
+        w, h = svg_size(path)
+        return {'width': w, 'height': h, 'format': 'svg'}, [target]
+    fallback = 'png' if path.suffix.lower() in GRAPHIC else 'jpg'
+    base = ['-auto-orient'] + (['-profile', SRGB] if SRGB else []) + ['-strip']
+    w, h = map(int, magick(path, *base, '-format', '%w %h', 'info:').split())
+    widths = sorted({min(t, w) for t in WIDTHS})
+    files = []
+    for width in widths:
+        resize = base + ['-resize', f'{width}x', '-filter', 'Lanczos']
+        stem = out.parent / f'{out.name}-{width}'
+        magick(path, *resize, '-quality', 70 if fallback == 'png' else 55, stem.with_suffix('.avif'))
+        if fallback == 'png':
+            magick(path, *resize, '-define', 'png:compression-level=9', stem.with_suffix('.png'))
+        else:
+            magick(path, *resize, '-quality', 82, '-interlace', 'Plane', '-sampling-factor', '4:2:0', stem.with_suffix('.jpg'))
+        files += [stem.with_suffix('.avif'), stem.with_suffix('.' + fallback)]
+    return {'width': widths[-1], 'height': round(h * widths[-1] / w), 'widths': widths, 'format': fallback}, files
+
+
+def main():
+    full = '--all' in sys.argv
+    old = json.loads(DATA.read_text()) if DATA.exists() else {}
+    data, made, failed, skipped = {}, 0, [], []
+    for path in sorted(ORIGINALS.rglob('*')) if ORIGINALS.exists() else []:
+        suffix = path.suffix.lower()
+        if not path.is_file() or path.name.startswith('.'):
+            continue
+        if suffix not in PHOTO | GRAPHIC | {'.svg'}:
+            skipped.append(f'skipped, not an image: {path.relative_to(ORIGINALS)}')
+            continue
+        key = path.relative_to(ORIGINALS).with_suffix('').as_posix()
+        if key in data:
+            failed.append(f'two originals for {key}, rename one')
+            continue
+        entry = old.get(key)
+        files = [ASSETS / f for f in entry.get('files', [])] if entry else []
+        if entry and not full and entry.get('source') == digest(path) and all(f.exists() for f in files):
+            data[key] = entry
+            continue
+        try:
+            info, files = convert(path, key)
+        except subprocess.CalledProcessError as e:
+            failed.append(f'{key}: {e.stderr.strip().splitlines()[-1] if e.stderr.strip() else e}')
+            continue
+        info['source'] = digest(path)
+        info['files'] = [f.relative_to(ASSETS).as_posix() for f in files]
+        data[key] = info
+        made += 1
+        print(f'  {key}: {info["width"]}×{info["height"]} {info["format"]}')
+    keep = {ASSETS / f for entry in data.values() for f in entry['files']}
+    removed = 0
+    for entry in old.values():
+        for f in entry.get('files', []):
+            if ASSETS / f not in keep and (ASSETS / f).exists():
+                (ASSETS / f).unlink()
+                removed += 1
+    DATA.write_text(json.dumps(dict(sorted(data.items())), indent=1) + '\n')
+    print(f'wrote {DATA.relative_to(ROOT)}: {len(data)} images, {made} converted, {removed} old files removed')
+    for message in skipped + failed:
+        print(f'  {message}')
+    return 1 if failed else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

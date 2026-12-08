@@ -1,2 +1,2 @@
 {%- assign key = 'd:' | append: include.tex -%}
-<div class='math-display'>{%- if site.data.math[key] -%}{{ site.data.math[key] }}{%- else -%}<code class='math-missing'>{{ include.tex | escape }}</code>{%- endif -%}</div>
+<div class='math-display'>{%- if site.data.math[key] -%}{{ site.data.math[key] }}{%- else -%}<code class='missing'>{{ include.tex | escape }}</code>{%- endif -%}</div>
