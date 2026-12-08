@@ -63,6 +63,7 @@ body {
     --nav: 40pt;              /* navigation bar height */
     --gap: 20pt;              /* content offset below navigation */
     --anchor: 12pt;           /* anchor target offset below navigation */
+    --end: 40pt;              /* space below the last element */
     background-color: var(--bg);
     color: var(--fg);
 
@@ -75,6 +76,7 @@ body {
 
 .wrapper {
     padding-top: calc(var(--nav) + var(--gap));    /* vertical content offset */
+    padding-bottom: var(--end);
     width: var(--w);
     margin: 0 auto;       /* horizontal centering */
 }
@@ -347,7 +349,7 @@ body {
     }
 
     .cv-end {
-        min-height: calc(100vh - var(--nav) - var(--anchor));    /* let last section scroll up to its anchor position */
+        min-height: calc(100vh - var(--nav) - var(--anchor) - var(--end));    /* let last section scroll up to its anchor position */
     }
 
     /* collapsed sidebar: center body, keep only the line */
