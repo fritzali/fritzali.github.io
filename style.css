@@ -416,21 +416,22 @@ body {
     border-left: 8pt solid;
     border-color: inherit;
     clip-path: polygon(0 50%, calc(100% - 3pt) 0, 100% 0, 100% 100%, calc(100% - 3pt) 100%);
-    transform: translateY(-50%);
+    transform: translateY(-50%) scaleX(0);
+    transform-origin: 100% 50%;    /* grow out of the thin line */
     visibility: visible;
-    opacity: 0;
-    transition: opacity 250ms ease;
+    transition: transform 250ms ease;
 }
 
 .cv-toggle:checked ~ ul a::after {
     right: auto;
     left: -3pt;
     clip-path: polygon(0 0, 3pt 0, 100% 50%, 3pt 100%, 0 100%);
+    transform-origin: 3pt 50%;
 }
 
 .cv-handle:hover ~ ul a::after,
 .cv-toggle:focus-visible ~ ul a::after {
-    opacity: 1;
+    transform: translateY(-50%);
 }
 
 .cv-toc a:hover {
