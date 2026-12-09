@@ -1,0 +1,18 @@
+---
+layout: null
+---
+<?xml version='1.0' encoding='UTF-8'?>
+<urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>
+    {%- assign pages = site.pages | sort: 'url' %}
+    {%- for item in pages %}
+    {%- unless item.noindex or item.url contains '.' %}
+    <url><loc>{{ item.url | absolute_url | xml_escape }}</loc></url>
+    {%- endunless %}
+    {%- endfor %}
+    {%- for project in site.projects %}
+    <url><loc>{{ project.url | absolute_url | xml_escape }}</loc></url>
+    {%- endfor %}
+    {%- for post in site.posts %}
+    <url><loc>{{ post.url | absolute_url | xml_escape }}</loc><lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod></url>
+    {%- endfor %}
+</urlset>

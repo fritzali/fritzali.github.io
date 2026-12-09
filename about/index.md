@@ -1,5 +1,6 @@
 ---
 title: About
+description: Who I am, what I work on and what I am interested in, where I want to go and what I do beyond physics.
 main_class: prose
 image: portrait/about
 ---

@@ -310,6 +310,10 @@ body {
     white-space: nowrap;
 }
 
+.cv.contact li:has(a[href='https://www.fritzali.de']) {
+    display: none;    /* website link only in print */
+}
+
 .cv a {
     transition: color 250ms ease;
     text-decoration: none;
@@ -984,6 +988,10 @@ ul.posts {
 
     .cv.contact .list li:has(+ li a[href='/resume.pdf'])::after {
         content: none;
+    }
+
+    .cv.contact li:has(a[href='https://www.fritzali.de']) {
+        display: inline;
     }
 
     .cv .name {

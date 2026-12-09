@@ -4,11 +4,11 @@ links:
     url: mailto:agildere@fritzali.de
     icon: email
     show: [cv, contact]
-  - text: +49 1575 2011899
-    url: tel:+4915752011899
-    show: [cv]
   - text: Rome, Italy
     url: https://www.openstreetmap.org/search?query=rome,italy
+    show: [cv]
+  - text: fritzali.de
+    url: https://www.fritzali.de
     show: [cv]
   - text: Department of Physics, University of Rome Tor Vergata, Rome, Italy
     url: https://www-en.fisica.uniroma2.it/
@@ -23,7 +23,7 @@ links:
     label: GitHub
     url: https://github.com/fritzali
     icon: github
-    show: [cv, contact]
+    show: [contact]
   - text: linkedin.com/in/fritz-ali-agildere
     label: LinkedIn
     url: https://www.linkedin.com/in/fritz-ali-agildere/
