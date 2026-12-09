@@ -1,6 +1,6 @@
 ---
 title: Privacy
-description: How this website handles your data.
+description: How this website handles your data, and what happens when you send me an email.
 main_class: prose
 noindex: true
 ---

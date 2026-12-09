@@ -1,6 +1,6 @@
 ---
 title: How This Website Works
-description: A tour of the pieces behind this site, from plain HTML and CSS to formulas and photos, which doubles as a test of every element an article can contain.
+description: A tour of the pieces behind this site, from plain HTML and CSS to formulas and pictures, written to test every element an article can contain.
 image: blog/website/preview
 author: Fritz Agildere
 ---

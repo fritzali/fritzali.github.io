@@ -1,6 +1,6 @@
 ---
 title: Imprint
-description: Legal notice for this website.
+description: Legal notice and contact details for this website.
 main_class: prose
 noindex: true
 ---

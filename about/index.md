@@ -1,6 +1,6 @@
 ---
 title: About
-description: Who I am, what I work on and what I am interested in, where I want to go and what I do beyond physics.
+description: My current work, earlier projects, research interests, future plans, and life beyond physics.
 main_class: prose
 image: portrait/about
 ---
@@ -18,7 +18,7 @@ At the moment I am an intern in the BlackHoleWeather group in Modena, working fr
 
 ### Earlier Projects
 
-I started out in astroparticle physics, where my bachelor thesis at the Technical University of Dortmund and Ruhr University Bochum estimated how much [decays of charmed hadrons](/projects/charm-neutrinos/) add to the flux of very high energy neutrinos. During my master studies I moved to simulations, first with an internship at the Nicolaus Copernicus Astronomical Center in Warsaw on [accretion disks](/projects/pluto-accretion/) around supermassive black holes. Along the way, I have also worked on course projects and helped friends with some of their research work.
+I started out in astroparticle physics, where my bachelor thesis at the Technical University of Dortmund and Ruhr University Bochum estimated how much [decays of charmed hadrons](/projects/charm-neutrinos/) add to the flux of very high energy neutrinos. During my master studies I moved to simulations, first with an internship at the Nicolaus Copernicus Astronomical Center in Warsaw on [accretion disks](/projects/pluto-accretion/) around supermassive black holes. Along the way, I have also presented course projects on [optimization and sampling](/projects/numerical-optimization/) as well as [fluid dynamics](/projects/numerical-fluids/) among others, and helped friends with some of their research work.
 
 ### Research Interests
 
