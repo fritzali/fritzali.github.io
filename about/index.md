@@ -12,7 +12,7 @@ image: portrait/about
 
 I'm Fritz, a master's student in astrophysics with a soft spot for anything that can be simulated. I grew up in Germany, studied physics in Dortmund, and since 2025 I have been moving around Europe with the [Master in Astrophysics and Space Science](https://www.master-mass.eu/), a joint programme of universities in Rome, Nice, Bremen and Belgrade.
 
-### What I work on
+### Current Work
 
 Most of my work sits where astrophysics meets computing: I write and run simulations of fluids and plasmas, and then try to make sense of what comes out. Right now that means
 
@@ -22,15 +22,17 @@ Most of my work sits where astrophysics meets computing: I write and run simulat
 
 Before that, my [bachelor's thesis](/projects/charm-neutrinos/) took me into particle astrophysics, estimating how much decays of charmed hadrons add to the flux of very high energy neutrinos.
 
-### What I'm interested in
+### Earlier Projects
+
+### Research Interests
 
 Galaxy and cluster evolution, black holes and how they feed and push back on their surroundings, active galactic nuclei, fluid dynamics, compact objects and multimessenger astronomy. The common thread is a question I keep coming back to: how small-scale physics adds up to the large structures we see.
 
-### Where I want to go
+### Future Plans
 
 After my master's, I would like to continue with a PhD in computational astrophysics, building and using simulations to connect theory with observations.
 
-### Beyond physics
+### Beyond Physics
 
 When I'm not at a computer, I'm usually outside with a camera, photographing the night sky, landscapes and wildlife, or in a kitchen. I write about some of that on the [blog](/blog/) too.
 
