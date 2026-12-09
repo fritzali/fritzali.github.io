@@ -3,18 +3,25 @@
   "width": 672,
   "height": 250,
   "format": "svg",
-  "source": "57c9fba86fde",
+  "source": "07797db3a46a",
   "files": [
    "blog/website/pipeline.svg"
   ]
  },
  "blog/website/preview": {
-  "width": 600,
-  "height": 400,
-  "format": "svg",
-  "source": "b1df1f7861be",
+  "width": 1400,
+  "height": 1050,
+  "widths": [
+   700,
+   1400
+  ],
+  "format": "jpg",
+  "source": "d90fce3d7a6c",
   "files": [
-   "blog/website/preview.svg"
+   "blog/website/preview-700.avif",
+   "blog/website/preview-700.jpg",
+   "blog/website/preview-1400.avif",
+   "blog/website/preview-1400.jpg"
   ]
  },
  "portrait/about": {

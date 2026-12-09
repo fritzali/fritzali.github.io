@@ -624,6 +624,18 @@ body {
     border-top: 1pt solid var(--ac);
 }
 
+.prose .footnotes p {
+    margin: 0;
+}
+
+.prose .footnotes li + li {
+    margin-top: 8pt;
+}
+
+.prose sup {
+    line-height: 0;    /* keep line spacing */
+}
+
 .article-header {
     margin-bottom: 24pt;
     padding-bottom: 16pt;
