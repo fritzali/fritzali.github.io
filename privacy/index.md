@@ -19,7 +19,7 @@ This website sets no cookies, uses no analytics and runs no JavaScript. Fonts an
 
 This website is hosted on GitHub Pages, a service of GitHub in the USA. To deliver a page, the servers of GitHub receive your IP address, the requested page, date and time and your browser type. Without this data the website cannot be shown to you. GitHub logs visitor IP addresses for security, and I have no access to these logs.
 
-The legal basis is my legitimate interest in delivering this website securely and reliably. GitHub may process the data in the USA and states that it is certified under the Data Privacy Framework between the EU and the USA. GitHub decides how long it keeps these logs, depending on their purpose. The [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) gives more details.
+The legal basis is my legitimate interest in delivering this website securely and reliably. GitHub may process the data in the USA and states that it is certified under the Data Privacy Framework between the EU and the USA. GitHub decides how long it keeps these logs, depending on their purpose. The [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) gives more details on these conditions.
 
 ### Email
 
