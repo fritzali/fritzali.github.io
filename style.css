@@ -483,13 +483,14 @@ body {
     }
 }
 
-.contact-list {
+.prose .contact-list {
     margin: 0;
     padding: 0;
     list-style: none;
+    line-height: normal;    /* compact rows */
 }
 
-.contact-list li {
+.prose .contact-list li {
     margin: 8pt 0;
 }
 
