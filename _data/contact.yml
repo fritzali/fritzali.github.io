@@ -19,6 +19,11 @@ links:
     url: https://orcid.org/0009-0007-6155-2756
     icon: orcid
     show: [contact]
+  - text: arxiv.org/a/0009-0007-6155-2756
+    label: arXiv
+    url: https://arxiv.org/a/0009-0007-6155-2756
+    icon: arxiv
+    show: [contact]
   - text: github.com/fritzali
     label: GitHub
     url: https://github.com/fritzali
