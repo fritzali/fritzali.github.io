@@ -110,3 +110,20 @@ To receive mail at `agildere@fritzali.de` all messages are forwarded to an exist
 
    Mail from domains on the **Spamhaus** blocklist is rejected by **ImprovMX** as it would be by most mail servers.
    If a sender reports a bounce mentioning **Spamhaus** only their domain administrators can request removal.
+
+### Search
+
+To see how the site appears in **Google** search results, it is registered as a domain property in the free [**Google Search Console**](https://search.google.com/search-console/about) tool.
+
+1. Sign in with a **Google** account, choose **Domain** as property type and enter `fritzali.de` to cover both `www` and the bare domain.
+2. Sign in to the **INWX** web interface, navigate to the **Domain List** and access the **DNS** records via the gear icon. Add the verification entry as **Google** shows it:
+
+   | NAME | TYPE | PRIO |              VALUE               | TTL  |
+   | ---- | ---- | ---- | -------------------------------- | ---- |
+   |      | TXT  |      | google-site-verification=*token* | 3600 |
+
+   This entry exists alongside the **SPF** entry and must not be merged with it. Keep it permanently, since **Google** checks it again from time to time.
+
+3. Confirm the ownership in the **Search Console** once the entry has propagated, then add `https://www.fritzali.de/sitemap.xml` under **Sitemaps** as a new submission.
+4. After publishing new pages, request indexing through the **URL Inspection** at the top to speed up their appearance in search results.
+5. Sign in to [**Bing Webmaster Tools**](https://www.bing.com/webmasters) with the same **Google** account and import the site from its **Search Console** entry, which also covers **DuckDuckGo** and **Yahoo** as well as **Ecosia** searches. New pages can be submitted under **URL Submission** in the same way.

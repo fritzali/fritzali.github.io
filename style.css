@@ -612,6 +612,17 @@ body {
     border-radius: 4pt;
 }
 
+.prose figure.float {
+    float: right;
+    width: 40%;
+    margin: 4pt 0 12pt 20pt;
+}
+
+.prose h2,
+.prose h3 {
+    clear: both;
+}
+
 .prose figcaption {
     color: var(--mu);
     font-size: 0.85em;
@@ -870,6 +881,12 @@ ul.posts {
 
 
 @media (max-width: 680px) {
+    .prose figure.float {
+        float: none;
+        width: auto;
+        margin: 20pt 0;
+    }
+
     body {
         --w: calc(100% - 24pt);
     }
