@@ -618,8 +618,8 @@ body {
     margin: 4pt 0 12pt 20pt;
 }
 
-.prose h2,
-.prose h3 {
+.prose figure.float ~ h2,
+.prose figure.float ~ h3 {
     clear: both;
 }
 
