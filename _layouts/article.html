@@ -5,7 +5,8 @@ layout: default
     <header class='article-header'>
         <h2>{{ page.title }}</h2>
         <p class='meta'>
-            {%- if page.period %}{{ page.period }}{% else %}<time datetime='{{ page.date | date: "%Y-%m-%d" }}'>{{ page.date | date: "%-d %B %Y" }}</time>{% endif %}
+            {%- if page.period %}{{ page.period }}{% if page.collection == 'posts' %} · {% endif %}{% endif %}
+            {%- if page.collection == 'posts' or page.period == nil %}<time datetime='{{ page.date | date: "%Y-%m-%d" }}'>{{ page.date | date: "%-d %B %Y" }}</time>{% endif %}
             {%- if page.place %} · {{ page.place }}{% endif %} · {{ page.author | default: site.data.contact.name }}</p>
         <p class='meta print-url'>{{ page.url | absolute_url | remove: 'https://' }}</p>
         {%- if page.tags.size > 0 %}

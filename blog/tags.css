@@ -14,4 +14,16 @@ layout: null
 .prose:has(#{{ id }}:target) .filter a[data-off='{{ id }}'] {
     display: inline-block;
 }
+
+.prose:has(#no-{{ id }}:target) .posts li[data-tags~='{{ id }}'] {
+    display: none;
+}
+
+.prose:has(#no-{{ id }}:target) .filter a[href$='#{{ id }}'] {
+    display: none;
+}
+
+.prose:has(#no-{{ id }}:target) .filter a[data-ex='{{ id }}'] {
+    display: inline-block;
+}
 {% endfor -%}

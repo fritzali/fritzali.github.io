@@ -854,7 +854,8 @@ ul.posts {
 }
 
 .filter .target,
-.filter .off {
+.filter .off,
+.filter .ex {
     display: none;    /* per tag rules in blog/tags.css show the selected state */
 }
 
@@ -866,6 +867,19 @@ ul.posts {
 
 .prose .filter a.off:hover {
     background: color-mix(in oklch, var(--tag) 30%, var(--bg));
+}
+
+.prose .filter a.ex {
+    color: var(--tag);
+    background: transparent;
+    border: 1pt dashed var(--tag);
+    opacity: 0.6;
+    transition: opacity 250ms ease;
+}
+
+.prose .filter a.ex:hover {
+    color: var(--tag);
+    opacity: 1;
 }
 
 .portrait {

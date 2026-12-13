@@ -7,9 +7,9 @@ main_class: prose
 <h2>Blog</h2>
 {%- include tag-ids.html %}
 <nav class='tags filter' aria-label='Filter posts by tag'>
-    {%- for id in tag_ids %}<span class='target' id='{{ id }}'></span>{% endfor %}
+    {%- for id in tag_ids %}<span class='target' id='{{ id }}'></span><span class='target' id='no-{{ id }}'></span>{% endfor %}
     {%- for id in tag_ids %}
-    {% include tag.html id=id link=true %}{% include tag.html id=id off=true %}
+    {% include tag.html id=id link=true %}{% include tag.html id=id off=true %}{% include tag.html id=id ex=true %}
     {%- endfor %}
 </nav>
 <ul class='posts'>
