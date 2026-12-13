@@ -7,6 +7,7 @@ layout: default
         <p class='meta'>
             {%- if page.period %}{{ page.period }}{% else %}<time datetime='{{ page.date | date: "%Y-%m-%d" }}'>{{ page.date | date: "%-d %B %Y" }}</time>{% endif %}
             {%- if page.place %} · {{ page.place }}{% endif %} · {{ page.author | default: site.data.contact.name }}</p>
+        <p class='meta print-url'>{{ page.url | absolute_url | remove: 'https://' }}</p>
         {%- if page.tags.size > 0 %}
         <p class='tags'>{% for t in page.tags %}{% include tag.html id=t link=true %}{% endfor %}</p>
         {%- endif %}

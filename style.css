@@ -692,6 +692,10 @@ body {
     margin: 0;
 }
 
+.print-url {
+    display: none;
+}
+
 .article-header .summary {
     font-style: italic;
     margin: 10pt 0 0;
@@ -1060,6 +1064,10 @@ ul.posts {
 
 
 
+@page {
+    margin: 20mm;
+}
+
 @page resume {
     margin: 20mm;    /* margins of the PDF version */
 }
@@ -1067,8 +1075,79 @@ ul.posts {
 
 
 @media print {
-    html:has(.resume) {
+    html {
         color-scheme: light;
+    }
+
+    /* paper colors for all pages except the résumé */
+    body:not(:has(.resume)) {
+        --bg: white;
+        --fg: rgb(36 51 66);
+        --hl: rgb(47 115 182);
+        --hv: rgb(47 115 182);
+        --ac: rgb(182 191 201);
+        --mu: rgb(100 112 125);
+        --w: 100%;
+        font-weight: 400;
+    }
+
+    .navigation,
+    .scrollbar,
+    .footer,
+    .tags {
+        display: none;
+    }
+
+    body:not(:has(.resume)) .wrapper {
+        padding: 0;
+        zoom: 0.9;    /* body text near 11pt */
+    }
+
+    .prose .print-url {
+        display: block;
+    }
+
+    .prose code,
+    .prose pre,
+    .placeholder {
+        background: hsl(210 20% 95%);
+    }
+
+    .prose pre {
+        white-space: pre-wrap;    /* wrap long lines instead of cutting them off */
+        overflow: visible;
+    }
+
+    .highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .se { color: hsl(150 40% 30%); }
+    .highlight .m, .highlight .mf, .highlight .mi, .highlight .mh { color: hsl(30 70% 35%); }
+
+    .prose h2,
+    .prose h3,
+    .section-head {
+        break-after: avoid;
+    }
+
+    .prose figure,
+    .prose pre,
+    .prose table,
+    .prose blockquote,
+    .post,
+    .card {
+        break-inside: avoid;
+    }
+
+    .prose p,
+    .prose li {
+        orphans: 3;
+        widows: 3;
+    }
+
+    .prose .footnotes {
+        break-inside: avoid;
+    }
+
+    .prose img[src$='.svg'] {
+        filter: invert(1) hue-rotate(180deg);    /* diagrams drawn for the dark theme */
     }
 
     /* colors of the PDF version */
@@ -1082,9 +1161,6 @@ ul.posts {
         font-weight: 400;
     }
 
-    body:has(.resume) .navigation,
-    body:has(.resume) .scrollbar,
-    body:has(.resume) .footer,
     .cv-toc {
         display: none;
     }
