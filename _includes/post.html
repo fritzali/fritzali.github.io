@@ -1,7 +1,7 @@
 <a class='post' href='{{ include.post.url }}'>
             <span class='text'>
                 <h3>{{ include.post.title }}</h3>
-                <span class='meta'>{% if include.post.period %}{{ include.post.period }}{% else %}<time datetime='{{ include.post.date | date: "%Y-%m-%d" }}'>{{ include.post.date | date: "%-d %B %Y" }}</time>{% endif %} · {{ include.post.author | default: site.data.contact.name }}</span>
+                <span class='meta'><time datetime='{{ include.post.date | date: "%Y-%m-%d" }}'>{{ include.post.date | date: "%-d %B %Y" }}</time> · {{ include.post.author | default: site.data.contact.name }}</span>
                 {%- if include.post.description %}
                 <span class='summary'>{{ include.post.description }}</span>
                 {%- endif %}

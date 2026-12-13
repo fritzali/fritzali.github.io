@@ -692,6 +692,15 @@ body {
     margin: 0;
 }
 
+.article-header .context {
+    margin: 0 0 6pt;
+    font-size: 0.75em;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    min-height: 1lh;    /* keeps titles aligned on posts without place or period */
+}
+
 .print-url {
     display: none;
 }

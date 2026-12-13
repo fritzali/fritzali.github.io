@@ -3,11 +3,16 @@ layout: default
 ---
 <article class='prose'>
     <header class='article-header'>
+        {%- if page.collection == 'posts' %}
+        <p class='meta context'>{{ page.place }}{% if page.place and page.period %} · {% endif %}{{ page.period }}</p>
+        <h2>{{ page.title }}</h2>
+        <p class='meta'><time datetime='{{ page.date | date: "%Y-%m-%d" }}'>{{ page.date | date: "%-d %B %Y" }}</time> · {{ page.author | default: site.data.contact.name }}</p>
+        {%- else %}
         <h2>{{ page.title }}</h2>
         <p class='meta'>
-            {%- if page.period %}{{ page.period }}{% if page.collection == 'posts' %} · {% endif %}{% endif %}
-            {%- if page.collection == 'posts' or page.period == nil %}<time datetime='{{ page.date | date: "%Y-%m-%d" }}'>{{ page.date | date: "%-d %B %Y" }}</time>{% endif %}
+            {%- if page.period %}{{ page.period }}{% else %}<time datetime='{{ page.date | date: "%Y-%m-%d" }}'>{{ page.date | date: "%-d %B %Y" }}</time>{% endif %}
             {%- if page.place %} · {{ page.place }}{% endif %} · {{ page.author | default: site.data.contact.name }}</p>
+        {%- endif %}
         <p class='meta print-url'>{{ page.url | absolute_url | remove: 'https://' }}</p>
         {%- if page.tags.size > 0 %}
         <p class='tags'>{% for t in page.tags %}{% include tag.html id=t link=true %}{% endfor %}</p>
