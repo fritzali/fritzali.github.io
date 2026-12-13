@@ -623,6 +623,25 @@ body {
     clear: both;
 }
 
+.prose .gallery {
+    clear: both;
+}
+
+.prose .gallery > div {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    align-items: start;
+    gap: 6pt;
+}
+
+.prose .gallery picture {
+    display: block;
+}
+
+.prose .gallery img {
+    width: 100%;
+}
+
 .prose figcaption {
     color: var(--mu);
     font-size: 0.85em;
@@ -881,6 +900,10 @@ ul.posts {
 
 
 @media (max-width: 680px) {
+    .prose .gallery > div {
+        grid-template-columns: repeat(var(--narrow), 1fr);
+    }
+
     .prose figure.float {
         float: none;
         width: auto;

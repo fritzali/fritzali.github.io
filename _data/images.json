@@ -22,13 +22,13 @@
    700,
    1400
   ],
-  "format": "png",
-  "source": "4e34740775c9",
+  "format": "jpg",
+  "source": "4b6e2a9630d5",
   "files": [
    "blog/dalyan/cover-700.avif",
-   "blog/dalyan/cover-700.png",
+   "blog/dalyan/cover-700.jpg",
    "blog/dalyan/cover-1400.avif",
-   "blog/dalyan/cover-1400.png"
+   "blog/dalyan/cover-1400.jpg"
   ]
  },
  "blog/georgia/cover": {
@@ -38,13 +38,13 @@
    700,
    1400
   ],
-  "format": "png",
-  "source": "a721329347db",
+  "format": "jpg",
+  "source": "efcba5fec61e",
   "files": [
    "blog/georgia/cover-700.avif",
-   "blog/georgia/cover-700.png",
+   "blog/georgia/cover-700.jpg",
    "blog/georgia/cover-1400.avif",
-   "blog/georgia/cover-1400.png"
+   "blog/georgia/cover-1400.jpg"
   ]
  },
  "blog/prerow/waves": {
@@ -70,13 +70,13 @@
    700,
    1400
   ],
-  "format": "png",
-  "source": "0b9488420041",
+  "format": "jpg",
+  "source": "91d50054369f",
   "files": [
    "blog/tuscany/cover-700.avif",
-   "blog/tuscany/cover-700.png",
+   "blog/tuscany/cover-700.jpg",
    "blog/tuscany/cover-1400.avif",
-   "blog/tuscany/cover-1400.png"
+   "blog/tuscany/cover-1400.jpg"
   ]
  },
  "blog/website/pipeline": {

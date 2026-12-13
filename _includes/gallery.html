@@ -1,0 +1,16 @@
+{%- assign srcs = include.src | split: '|' -%}
+{%- assign alts = include.alt | split: '|' -%}
+{%- assign n = srcs.size -%}
+{%- if include.cols -%}{%- assign cols = include.cols | plus: 0 -%}
+{%- elsif n <= 4 -%}{%- assign cols = n -%}
+{%- elsif n == 5 or n == 6 or n == 9 -%}{%- assign cols = 3 -%}
+{%- else -%}{%- assign cols = 4 -%}{%- endif -%}
+{%- if cols == 4 -%}{%- assign narrow = 2 -%}{%- else -%}{%- assign narrow = cols -%}{%- endif -%}
+{%- assign gsizes = '(max-width: 680px) calc((100vw - 24pt) / ' | append: narrow | append: '), calc(min(42rem, 70vw) / ' | append: cols | append: ')' -%}
+<figure class='gallery' style='--cols: {{ cols }}; --narrow: {{ narrow }}'><div>
+{%- for s in srcs -%}{%- assign p = s | strip -%}{%- assign a = alts[forloop.index0] | default: alts.last | strip -%}{%- include picture.html src=p alt=a sizes=gsizes -%}{%- endfor -%}
+</div>
+{%- if include.caption -%}
+<figcaption>{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
+{%- endif -%}
+</figure>
