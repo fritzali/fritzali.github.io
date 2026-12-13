@@ -34,13 +34,13 @@ links:
     url: https://arxiv.org/a/0009-0007-6155-2756
     icon: arxiv
     show: [contact]
-  - text: ui.adsabs.harvard.edu/search/q=orcid%3A0009-0007-6155-2756
-    label: ADS & SciX
-    url: https://ui.adsabs.harvard.edu/search/q=orcid%3A0009-0007-6155-2756
-    icon: ads
-    show: [contact]
   - text: scholar.google.com/citations?user=BRQMZpEAAAAJ
     label: Google Scholar
     url: https://scholar.google.com/citations?user=BRQMZpEAAAAJ
     icon: scholar
+    show: [contact]
+  - text: ui.adsabs.harvard.edu/search/q=orcid%3A0009-0007-6155-2756
+    label: ADS Science Explorer
+    url: https://ui.adsabs.harvard.edu/search/q=orcid%3A0009-0007-6155-2756
+    icon: ads
     show: [contact]
