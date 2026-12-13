@@ -1,20 +1,4 @@
 {
- "blog/aurora/pink": {
-  "width": 1400,
-  "height": 1050,
-  "widths": [
-   700,
-   1400
-  ],
-  "format": "png",
-  "source": "16e38fc0c091",
-  "files": [
-   "blog/aurora/pink-700.avif",
-   "blog/aurora/pink-700.png",
-   "blog/aurora/pink-1400.avif",
-   "blog/aurora/pink-1400.png"
-  ]
- },
  "blog/dalyan/cover": {
   "width": 1400,
   "height": 1050,
@@ -45,22 +29,6 @@
    "blog/georgia/cover-700.jpg",
    "blog/georgia/cover-1400.avif",
    "blog/georgia/cover-1400.jpg"
-  ]
- },
- "blog/prerow/waves": {
-  "width": 1400,
-  "height": 1050,
-  "widths": [
-   700,
-   1400
-  ],
-  "format": "png",
-  "source": "f7b26448f49e",
-  "files": [
-   "blog/prerow/waves-700.avif",
-   "blog/prerow/waves-700.png",
-   "blog/prerow/waves-1400.avif",
-   "blog/prerow/waves-1400.png"
   ]
  },
  "blog/tuscany/cover": {

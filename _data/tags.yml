@@ -1,0 +1,14 @@
+- id: travel
+  label: Travel
+- id: culture
+  label: Culture
+- id: science
+  label: Science
+- id: nature
+  label: Nature
+- id: cooking
+  label: Cooking
+- id: creative
+  label: Creative
+- id: other
+  label: Other

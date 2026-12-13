@@ -27,7 +27,7 @@ image: portrait/home
 <ul class='posts'>
     {%- for post in site.posts limit: 3 %}
     <li>
-        {% include post.html post=post %}
+        {% include post.html post=post tags=false %}
     </li>
     {%- endfor %}
 </ul>

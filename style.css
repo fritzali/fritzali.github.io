@@ -64,6 +64,14 @@ body {
     --gap: 20pt;              /* content offset below navigation */
     --anchor: 12pt;           /* anchor target offset below navigation */
     --end: 40pt;              /* space below the last element */
+    /* tag colors blue, cyan, green, yellow, orange, red, purple */
+    --t1: oklch(72% 0.09 245);
+    --t2: oklch(72% 0.065 195);
+    --t3: oklch(72% 0.09 135);
+    --t4: oklch(76% 0.09 98);
+    --t5: oklch(72% 0.09 70);
+    --t6: oklch(72% 0.09 25);
+    --t7: oklch(72% 0.09 305);
     background-color: var(--bg);
     color: var(--fg);
     display: flex;
@@ -776,7 +784,8 @@ ul.posts {
     padding: 14pt 0;
 }
 
-.posts li + li .post {
+.posts li + li .post,
+.filter ~ .posts .post {
     border-top: 1pt solid var(--ac);
 }
 
@@ -802,6 +811,57 @@ ul.posts {
     object-fit: cover;
     border-radius: 4pt;
     background: hsl(210 15% 14%);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5pt;
+}
+
+.tag,
+.prose a.tag {
+    color: var(--tag);
+    background: color-mix(in oklch, var(--tag) 14%, transparent);
+    border: 1pt solid color-mix(in oklch, var(--tag) 45%, transparent);
+    border-radius: 999px;
+    padding: 2pt 8pt;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: color 250ms ease, background 250ms ease;
+}
+
+.prose a.tag:hover {
+    color: var(--tag);
+    background: color-mix(in oklch, var(--tag) 28%, transparent);
+}
+
+.post .tags {
+    margin-top: 6pt;
+}
+
+.article-header .tags {
+    margin: 8pt 0 0;
+}
+
+.filter {
+    margin: 12pt 0 0;
+}
+
+.filter .target,
+.filter .off {
+    display: none;    /* per tag rules in blog/tags.css show the selected state */
+}
+
+.prose .filter a.off {
+    color: var(--fg);
+    background: color-mix(in oklch, var(--tag) 40%, var(--bg));
+    border-color: var(--tag);
+}
+
+.prose .filter a.off:hover {
+    background: color-mix(in oklch, var(--tag) 30%, var(--bg));
 }
 
 .portrait {

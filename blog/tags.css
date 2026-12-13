@@ -1,0 +1,17 @@
+---
+layout: null
+---
+{% include tag-ids.html -%}
+{%- for id in tag_ids %}
+.prose:has(#{{ id }}:target) .posts li:not([data-tags~='{{ id }}']) {
+    display: none;
+}
+
+.prose:has(#{{ id }}:target) .filter a[href$='#{{ id }}'] {
+    display: none;
+}
+
+.prose:has(#{{ id }}:target) .filter a[data-off='{{ id }}'] {
+    display: inline-block;
+}
+{% endfor -%}

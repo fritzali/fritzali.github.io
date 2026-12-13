@@ -1,0 +1,2 @@
+{%- capture ids -%}{%- for x in site.data.tags -%}{%- if site.tags[x.id] -%}{{ x.id }} {% endif -%}{%- endfor -%}{%- for t in site.tags -%}{%- assign known = site.data.tags | where: 'id', t[0] | size -%}{%- if known == 0 -%}{{ t[0] }} {% endif -%}{%- endfor -%}{%- endcapture -%}
+{%- assign tag_ids = ids | split: ' ' -%}

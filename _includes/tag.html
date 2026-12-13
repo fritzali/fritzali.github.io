@@ -1,0 +1,4 @@
+{%- assign tk = 0 -%}{%- assign tl = include.id -%}
+{%- for x in site.data.tags -%}{%- if x.id == include.id -%}{%- assign tk = forloop.index0 | modulo: 7 | plus: 1 -%}{%- assign tl = x.label -%}{%- endif -%}{%- endfor -%}
+{%- if tk == 0 -%}{%- assign tc = 'var(--mu)' -%}{%- else -%}{%- assign tc = 'var(--t' | append: tk | append: ')' -%}{%- endif -%}
+{%- if include.off -%}<a class='tag off' href='#' data-off='{{ include.id }}' style='--tag: {{ tc }}'>{{ tl }}</a>{%- elsif include.link -%}<a class='tag' href='/blog/#{{ include.id }}' style='--tag: {{ tc }}'>{{ tl }}</a>{%- else -%}<span class='tag' style='--tag: {{ tc }}'>{{ tl }}</span>{%- endif -%}

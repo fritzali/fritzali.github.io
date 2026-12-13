@@ -3,10 +3,18 @@ title: Blog
 description: Posts on astrophysics, simulations, photography, travel, and whatever else catches my interest.
 main_class: prose
 ---
+<link rel='stylesheet' href='/blog/tags.css'>
 <h2>Blog</h2>
+{%- include tag-ids.html %}
+<nav class='tags filter' aria-label='Filter posts by tag'>
+    {%- for id in tag_ids %}<span class='target' id='{{ id }}'></span>{% endfor %}
+    {%- for id in tag_ids %}
+    {% include tag.html id=id link=true %}{% include tag.html id=id off=true %}
+    {%- endfor %}
+</nav>
 <ul class='posts'>
     {%- for post in site.posts %}
-    <li>
+    <li data-tags='{{ post.tags | join: " " }}'>
         {% include post.html post=post %}
     </li>
     {%- endfor %}

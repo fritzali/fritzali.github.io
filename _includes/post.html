@@ -5,6 +5,9 @@
                 {%- if include.post.description %}
                 <span class='summary'>{{ include.post.description }}</span>
                 {%- endif %}
+                {%- if include.post.tags.size > 0 and include.tags != false %}
+                <span class='tags'>{% for t in include.post.tags %}{% include tag.html id=t %}{% endfor %}</span>
+                {%- endif %}
             </span>
             {% if include.post.image %}{% include picture.html src=include.post.image alt='' sizes='9rem' %}{% else %}<span class='placeholder'></span>{% endif %}
         </a>
