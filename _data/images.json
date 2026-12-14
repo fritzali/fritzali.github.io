@@ -100,5 +100,37 @@
    "portrait/home-677.avif",
    "portrait/home-677.jpg"
   ]
+ },
+ "projects/blackholeweather/cover": {
+  "width": 1344,
+  "height": 896,
+  "widths": [
+   700,
+   1344
+  ],
+  "format": "png",
+  "source": "8690a95af609",
+  "files": [
+   "projects/blackholeweather/cover-700.avif",
+   "projects/blackholeweather/cover-700.png",
+   "projects/blackholeweather/cover-1344.avif",
+   "projects/blackholeweather/cover-1344.png"
+  ]
+ },
+ "projects/turbulence-forcing/cover": {
+  "width": 1344,
+  "height": 896,
+  "widths": [
+   700,
+   1344
+  ],
+  "format": "png",
+  "source": "1781b02f1c14",
+  "files": [
+   "projects/turbulence-forcing/cover-700.avif",
+   "projects/turbulence-forcing/cover-700.png",
+   "projects/turbulence-forcing/cover-1344.avif",
+   "projects/turbulence-forcing/cover-1344.png"
+  ]
  }
 }
