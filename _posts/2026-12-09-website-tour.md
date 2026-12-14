@@ -6,7 +6,10 @@ author: Fritz Agildere
 tags: [other]
 ---
 
-This site is deliberately simple and lightweight: Static pages only, built by [Jekyll](https://jekyllrb.com/) on GitHub Pages and written in plain HTML and CSS without a single line of JavaScript. The layout and styles are defined from scratch, so this first post doubles as a test page for all the elements an article can contain.[^1] I built it with the help of [Claude Code](https://claude.com/claude-code) as an assistant. Some details of the website build are bound to change with future iterations, and once enough differences accumulate, there will be an updated post like this.
+This site is deliberately simple and lightweight: Static pages only, built by [Jekyll](https://jekyllrb.com/) on GitHub Pages and written in plain
+HTML and CSS without a single line of JavaScript. The layout and styles are defined from scratch, so this first post doubles as a test page for all
+the elements an article can contain.[^1] I built it with the help of [Claude Code](https://claude.com/claude-code) as an assistant. Some details of
+the website build are bound to change with future iterations, and once enough differences accumulate, there will be an updated post like this.
 
 ### Principles
 
@@ -20,7 +23,9 @@ A few rules shaped every decision:
 
 ### Pipeline
 
-Pages are written in Markdown with a bit of Liquid, the template language of Jekyll. Since GitHub only runs Jekyll itself, formulas and pictures are prepared on my machine before I commit: Running `make math` renders every formula to an SVG graphic, and `make images` resizes and converts the photos. Both write data files that Jekyll then reads like any other content to build each page.
+Pages are written in Markdown with a bit of Liquid, the template language of Jekyll. Since GitHub only runs Jekyll itself, formulas and pictures are
+prepared on my machine before I commit: Running `make math` renders every formula to an SVG graphic, and `make images` resizes and converts the photos.
+Both write data files that Jekyll then reads like any other content to build each page.
 
 {% include figure.html src="blog/website/pipeline" alt="Diagram of the build pipeline" caption="Workflow from sources to the published site." %}
 
@@ -53,7 +58,9 @@ Browsers that do not support scroll driven animations yet simply show the page w
 
 ### Formulas
 
-Formulas are written in LaTeX and rendered to SVG ahead of time, so they look identical everywhere and follow the color of the surrounding text. Inline math like {% include m.html tex="a^2 + b^2 = c^2" %} or {% include m.html tex="E = mc^2" %} sits on the baseline without stretching the line, while display math with tall symbols gets a line of its own:
+Formulas are written in LaTeX and rendered to SVG ahead of time, so they look identical everywhere and follow the color of the surrounding text.
+Inline math like {% include m.html tex="a^2 + b^2 = c^2" %} or {% include m.html tex="E = mc^2" %} sits on the baseline without stretching the line,
+while display math with tall symbols gets a line of its own:
 
 {% include md.html tex="\sum_{n=0}^{\infty} x^n = \frac{1}{1 - x} \qquad |x| < 1" %}
 
@@ -104,7 +111,9 @@ Behind the visible pages, a few tags and small files help search engines and mes
 
 ### Privacy
 
-This site sets no cookies, runs no analytics or tracking, and loads nothing from other servers. Fonts, icons, formulas, and pictures are all served from the same place, so the only party that learns about your visit is GitHub, which hosts the pages and keeps server logs for security. The [Privacy](/privacy/) page explains this in more detail, including what happens when you send me an email.
+This site sets no cookies, runs no analytics or tracking, and loads nothing from other servers. Fonts, icons, formulas, and pictures are all served
+from the same place, so the only party that learns about your visit is GitHub, which hosts the pages and keeps server logs for security. The
+[Privacy](/privacy/) page explains this in more detail, including what happens when you send me an email.
 
 ### Posts
 
@@ -119,7 +128,8 @@ author: Fritz Agildere
 ---
 ```
 
-Drafts have no date and only appear when I run `make serve` to preview the site locally. To publish one, I move it to `_posts/` and put the publishing date in front of its file name, which Jekyll then uses as the date of the post. The byline shows my name unless the front matter sets another author.[^2]
+Drafts have no date and only appear when I run `make serve` to preview the site locally. To publish one, I move it to `_posts/` and put the publishing
+date in front of its file name, which Jekyll then uses as the date of the post. The byline shows my name unless the front matter sets another author.[^2]
 
 [^1]: The source code is public in a [GitHub repository](https://github.com/fritzali/fritzali.github.io) for anyone to read.
 [^2]: A post dated in the future stays hidden until the site is rebuilt on or after that date.

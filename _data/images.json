@@ -133,6 +133,38 @@
    "projects/charm-neutrinos/cover-1344.png"
   ]
  },
+ "projects/numerical-fluids/cavity": {
+  "width": 672,
+  "height": 376,
+  "format": "svg",
+  "source": "ffaeb152c273",
+  "files": [
+   "projects/numerical-fluids/cavity-motion.avif",
+   "projects/numerical-fluids/cavity.svg"
+  ],
+  "motion": {
+   "width": 672,
+   "height": 376,
+   "density": "2.5",
+   "source": "d2d63ed2ce2d"
+  }
+ },
+ "projects/numerical-fluids/channels": {
+  "width": 672,
+  "height": 306,
+  "format": "svg",
+  "source": "1490351ce6a5",
+  "files": [
+   "projects/numerical-fluids/channels-motion.avif",
+   "projects/numerical-fluids/channels.svg"
+  ],
+  "motion": {
+   "width": 672,
+   "height": 306,
+   "density": "2.5",
+   "source": "6b639ab47711"
+  }
+ },
  "projects/numerical-fluids/cover": {
   "width": 1344,
   "height": 896,
@@ -148,6 +180,86 @@
    "projects/numerical-fluids/cover-1344.avif",
    "projects/numerical-fluids/cover-1344.png"
   ]
+ },
+ "projects/numerical-fluids/kelvin-helmholtz": {
+  "width": 672,
+  "height": 624,
+  "format": "svg",
+  "source": "ef41c4831245",
+  "files": [
+   "projects/numerical-fluids/kelvin-helmholtz-motion.avif",
+   "projects/numerical-fluids/kelvin-helmholtz.svg"
+  ],
+  "motion": {
+   "width": 672,
+   "height": 496,
+   "density": "2.5",
+   "source": "f2d6ff3b2cd1"
+  }
+ },
+ "projects/numerical-fluids/pressure": {
+  "width": 672,
+  "height": 306,
+  "format": "svg",
+  "source": "66b4195f7aff",
+  "files": [
+   "projects/numerical-fluids/pressure-motion.avif",
+   "projects/numerical-fluids/pressure.svg"
+  ],
+  "motion": {
+   "width": 672,
+   "height": 306,
+   "density": "2.5",
+   "source": "55c0508b97e1"
+  }
+ },
+ "projects/numerical-fluids/rayleigh-taylor": {
+  "width": 672,
+  "height": 624,
+  "format": "svg",
+  "source": "5b2f8bd20ac5",
+  "files": [
+   "projects/numerical-fluids/rayleigh-taylor-motion.avif",
+   "projects/numerical-fluids/rayleigh-taylor.svg"
+  ],
+  "motion": {
+   "width": 672,
+   "height": 496,
+   "density": "2.5",
+   "source": "0d14d1ac28fc"
+  }
+ },
+ "projects/numerical-fluids/transport": {
+  "width": 672,
+  "height": 456,
+  "format": "svg",
+  "source": "c051c223b47b",
+  "files": [
+   "projects/numerical-fluids/transport-motion.avif",
+   "projects/numerical-fluids/transport.svg"
+  ],
+  "motion": {
+   "width": 672,
+   "height": 456,
+   "density": "2.5",
+   "source": "9e264708aa4a"
+  }
+ },
+ "projects/numerical-fluids/transport-2d": {
+  "width": 672,
+  "height": 624,
+  "format": "svg",
+  "source": "ea4fe152c5af",
+  "files": [
+   "projects/numerical-fluids/transport-2d-motion.avif",
+   "projects/numerical-fluids/transport-2d.svg"
+  ],
+  "motion": {
+   "width": 672,
+   "height": 624,
+   "density": "2.5",
+   "source": "9d1d9bb59a2a"
+  }
  },
  "projects/numerical-optimization/cover": {
   "width": 1344,

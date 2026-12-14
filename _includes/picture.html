@@ -3,6 +3,8 @@
 {%- assign sizes = include.sizes | default: '(max-width: 680px) calc(100vw - 24pt), min(42rem, 70vw)' -%}
 {%- if image == nil -%}
 <code class='missing'>{{ include.src | escape }}</code>
+{%- elsif image.format == 'svg' and image.motion -%}
+<picture class='motion'><source type='image/avif' media='(prefers-reduced-motion: no-preference)' srcset='{{ path }}-motion.avif {{ image.motion.density }}x' width='{{ image.motion.width }}' height='{{ image.motion.height }}'><img src='{{ path }}.svg' alt='{{ include.alt | escape }}' width='{{ image.width }}' height='{{ image.height }}' loading='lazy'></picture><img class='still' src='{{ path }}.svg' alt='' width='{{ image.width }}' height='{{ image.height }}' loading='lazy'>
 {%- elsif image.format == 'svg' -%}
 <img src='{{ path }}.svg' alt='{{ include.alt | escape }}' width='{{ image.width }}' height='{{ image.height }}' loading='lazy'>
 {%- else -%}

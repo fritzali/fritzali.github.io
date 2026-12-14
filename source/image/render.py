@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Convert images in source/image/originals to web sizes in assets/images, listed in _data/images.json.
 
+An animated AVIF next to a still image of the same name (plot.avif beside plot.svg) is copied as its animation, at the same width as the still or a multiple of it for sharper frames.
+
 Images whose original is missing are kept unless --prune is given, so a fresh clone without originals loses nothing."""
 import hashlib, json, pathlib, re, subprocess, sys
 
@@ -11,6 +13,8 @@ DATA = ROOT / '_data' / 'images.json'
 WIDTHS = (700, 1400)        # one column at normal and double pixel density
 PHOTO = {'.jpg', '.jpeg', '.tif', '.tiff', '.heic', '.webp'}
 GRAPHIC = {'.png'}
+MOTION = {'.avif'}
+QUIET = {'.py', '.npz', '.html'}    # generator scripts and data kept next to the originals
 SRGB = subprocess.run(['kpsewhich', 'sRGB.icc'], capture_output=True, text=True).stdout.strip()
 
 
@@ -55,14 +59,48 @@ def convert(path, key):
     return {'width': widths[-1], 'height': round(h * widths[-1] / w), 'widths': widths, 'format': fallback}, files
 
 
+def attach(motions, data, failed):
+    """add each animation to the entry of its still image, keeping unchanged copies"""
+    made, keys = 0, set()
+    for path in motions:
+        key = path.relative_to(ORIGINALS).with_suffix('').as_posix()
+        if key not in data:
+            failed.append(f'animation without a still image of the same name: {key}')
+            continue
+        keys.add(key)
+        entry, target = data[key], ASSETS / f'{key}-motion.avif'
+        name = target.relative_to(ASSETS).as_posix()
+        if entry.get('motion', {}).get('source') != digest(path) or not target.exists():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(path.read_bytes())
+            probe = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', path],
+                                   capture_output=True, text=True, check=True).stdout
+            w, h = map(int, probe.strip().split(',')[:2])
+            density = w / entry['width']
+            entry['motion'] = {'width': entry['width'], 'height': round(h / density), 'density': f'{density:g}', 'source': digest(path)}
+            made += 1
+            print(f'  {key}: animation {w}×{h} at {density:g}x')
+        entry['files'] = sorted(set(entry['files']) | {name})
+    for key, entry in data.items():
+        if key not in keys and 'motion' in entry:
+            del entry['motion']
+            entry['files'] = [f for f in entry['files'] if not f.endswith('-motion.avif')]
+    return made
+
+
 def main():
     full = '--all' in sys.argv
     prune = '--prune' in sys.argv
     old = json.loads(DATA.read_text()) if DATA.exists() else {}
-    data, made, failed, skipped = {}, 0, [], []
+    data, made, failed, skipped, motions = {}, 0, [], [], []
     for path in sorted(ORIGINALS.rglob('*')) if ORIGINALS.exists() else []:
         suffix = path.suffix.lower()
         if not path.is_file() or path.name.startswith('.'):
+            continue
+        if suffix in MOTION:
+            motions.append(path)
+            continue
+        if suffix in QUIET:
             continue
         if suffix not in PHOTO | GRAPHIC | {'.svg'}:
             skipped.append(f'skipped, not an image: {path.relative_to(ORIGINALS)}')
@@ -88,6 +126,7 @@ def main():
         data[key] = info
         made += 1
         print(f'  {key}: {info["width"]}×{info["height"]} {info["format"]}')
+    made += attach(motions, data, failed)
     orphans = sorted(set(old) - set(data))
     if not prune:
         data.update({key: old[key] for key in orphans})

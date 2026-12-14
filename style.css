@@ -582,6 +582,16 @@ body {
     padding: 4pt 14pt 4pt 0;
 }
 
+.prose th[style*='center'],
+.prose td[style*='center'] {
+    padding: 4pt 24pt 4pt 10pt;    /* with the 14pt of the column before, 24pt on both sides */
+}
+
+.prose th[style*='center']:first-child,
+.prose td[style*='center']:first-child {
+    padding-left: 0;
+}
+
 .prose th {
     font-weight: 600;
     border-bottom: 1pt solid var(--ac);
@@ -648,6 +658,10 @@ body {
 
 .prose .gallery img {
     width: 100%;
+}
+
+.prose img.still {
+    display: none;    /* static version of an animated figure, printed in its place */
 }
 
 .prose figcaption {
@@ -1167,6 +1181,14 @@ ul.posts {
 
     .prose .footnotes {
         break-inside: avoid;
+    }
+
+    .prose picture.motion {
+        display: none;
+    }
+
+    .prose img.still {
+        display: block;
     }
 
     .prose img[src$='.svg'] {
