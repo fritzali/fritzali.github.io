@@ -117,6 +117,22 @@
    "projects/blackholeweather/cover-1344.png"
   ]
  },
+ "projects/pluto-accretion/cover": {
+  "width": 1344,
+  "height": 896,
+  "widths": [
+   700,
+   1344
+  ],
+  "format": "png",
+  "source": "7f6ceda0e998",
+  "files": [
+   "projects/pluto-accretion/cover-700.avif",
+   "projects/pluto-accretion/cover-700.png",
+   "projects/pluto-accretion/cover-1344.avif",
+   "projects/pluto-accretion/cover-1344.png"
+  ]
+ },
  "projects/turbulence-forcing/cover": {
   "width": 1344,
   "height": 896,
