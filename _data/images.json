@@ -121,7 +121,7 @@
   "width": 672,
   "height": 370,
   "format": "svg",
-  "source": "cf2ccc6cc8d3",
+  "source": "2cf982317266",
   "files": [
    "projects/charm-neutrinos/charm.svg"
   ]
@@ -451,6 +451,40 @@
    "projects/numerical-optimization/spectrum.svg"
   ]
  },
+ "projects/pluto-accretion/agreement": {
+  "width": 672,
+  "height": 300,
+  "format": "svg",
+  "source": "ef169311e56c",
+  "files": [
+   "projects/pluto-accretion/agreement.svg"
+  ]
+ },
+ "projects/pluto-accretion/angular": {
+  "width": 672,
+  "height": 330,
+  "format": "svg",
+  "source": "ce7bdcda87d9",
+  "files": [
+   "projects/pluto-accretion/angular.svg"
+  ]
+ },
+ "projects/pluto-accretion/compare": {
+  "width": 672,
+  "height": 470,
+  "format": "svg",
+  "source": "098c929e3ee8",
+  "files": [
+   "projects/pluto-accretion/compare-motion.avif",
+   "projects/pluto-accretion/compare.svg"
+  ],
+  "motion": {
+   "width": 672,
+   "height": 470,
+   "density": "2.5",
+   "source": "2f23cbf8715b"
+  }
+ },
  "projects/pluto-accretion/cover": {
   "width": 1344,
   "height": 896,
@@ -465,6 +499,112 @@
    "projects/pluto-accretion/cover-700.png",
    "projects/pluto-accretion/cover-1344.avif",
    "projects/pluto-accretion/cover-1344.png"
+  ]
+ },
+ "projects/pluto-accretion/domain": {
+  "width": 672,
+  "height": 330,
+  "format": "svg",
+  "source": "277dbed49448",
+  "files": [
+   "projects/pluto-accretion/domain.svg"
+  ]
+ },
+ "projects/pluto-accretion/early": {
+  "width": 672,
+  "height": 260,
+  "format": "svg",
+  "source": "fadfde681332",
+  "files": [
+   "projects/pluto-accretion/early.svg"
+  ]
+ },
+ "projects/pluto-accretion/heating": {
+  "width": 672,
+  "height": 300,
+  "format": "svg",
+  "source": "571b9f4a2ad0",
+  "files": [
+   "projects/pluto-accretion/heating.svg"
+  ]
+ },
+ "projects/pluto-accretion/map": {
+  "width": 672,
+  "height": 416,
+  "format": "svg",
+  "source": "4f23fd87df88",
+  "files": [
+   "projects/pluto-accretion/map-motion.avif",
+   "projects/pluto-accretion/map.svg"
+  ],
+  "motion": {
+   "width": 672,
+   "height": 416,
+   "density": "2.5",
+   "source": "e72baf7a7bbc"
+  }
+ },
+ "projects/pluto-accretion/masses": {
+  "width": 672,
+  "height": 330,
+  "format": "svg",
+  "source": "8a377236947c",
+  "files": [
+   "projects/pluto-accretion/masses.svg"
+  ]
+ },
+ "projects/pluto-accretion/mdot": {
+  "width": 672,
+  "height": 330,
+  "format": "svg",
+  "source": "d6d35147e532",
+  "files": [
+   "projects/pluto-accretion/mdot.svg"
+  ]
+ },
+ "projects/pluto-accretion/sigma": {
+  "width": 672,
+  "height": 300,
+  "format": "svg",
+  "source": "7c776eb50473",
+  "files": [
+   "projects/pluto-accretion/sigma.svg"
+  ]
+ },
+ "projects/pluto-accretion/speed": {
+  "width": 672,
+  "height": 300,
+  "format": "svg",
+  "source": "c7b730cb2995",
+  "files": [
+   "projects/pluto-accretion/speed.svg"
+  ]
+ },
+ "projects/pluto-accretion/thermal": {
+  "width": 672,
+  "height": 290,
+  "format": "svg",
+  "source": "e8e376e66a8a",
+  "files": [
+   "projects/pluto-accretion/thermal.svg"
+  ]
+ },
+ "projects/pluto-accretion/validation": {
+  "width": 672,
+  "height": 260,
+  "format": "svg",
+  "source": "e977f0484ead",
+  "files": [
+   "projects/pluto-accretion/validation.svg"
+  ]
+ },
+ "projects/pluto-accretion/waves": {
+  "width": 672,
+  "height": 400,
+  "format": "svg",
+  "source": "e9fedf53d07f",
+  "files": [
+   "projects/pluto-accretion/waves.svg"
   ]
  },
  "projects/turbulence-forcing/cover": {

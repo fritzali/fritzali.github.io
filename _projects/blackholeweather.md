@@ -7,6 +7,6 @@ description: Postprocessing multiscale AthenaPK simulations of massive galaxies 
 image: projects/blackholeweather/cover
 author: Fritz Agildere
 ---
-Supervised by Prof. Dr. Massimo Gaspari, who leads the BlackHoleWeather project at the University of Modena and Reggio Emilia, and Prof. Dr. Francesco Tombesi at the University of Rome Tor Vergata, where I am based.
+> Supervised by Prof. Dr. Massimo Gaspari, who leads the BlackHoleWeather project at the University of Modena and Reggio Emilia, and Prof. Dr. Francesco Tombesi at the University of Rome Tor Vergata, where I am based.
 
 *This article is still being written.*
