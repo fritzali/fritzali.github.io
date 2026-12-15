@@ -7,6 +7,6 @@ description: Estimating how much decays of short lived charmed hadrons add to th
 image: projects/charm-neutrinos/cover
 author: Fritz Agildere
 ---
-Supervised by Prof. Dr. Julia Becker Tjus at Ruhr University Bochum and Prof. Dr. Dominik Elsässer at TU Dortmund University, with Marcel Schroller as daily advisor.
+> Supervised by Prof. Dr. Julia Becker Tjus at Ruhr University Bochum and Prof. Dr. Dominik Elsässer at the Technical University of Dortmund, with Marcel Schroller as daily advisor for the thesis.
 
 *This article is still being written.*
