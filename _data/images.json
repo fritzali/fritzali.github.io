@@ -117,6 +117,24 @@
    "projects/blackholeweather/cover-1344.png"
   ]
  },
+ "projects/charm-neutrinos/charm": {
+  "width": 672,
+  "height": 370,
+  "format": "svg",
+  "source": "cf2ccc6cc8d3",
+  "files": [
+   "projects/charm-neutrinos/charm.svg"
+  ]
+ },
+ "projects/charm-neutrinos/cooling": {
+  "width": 672,
+  "height": 370,
+  "format": "svg",
+  "source": "994726b85266",
+  "files": [
+   "projects/charm-neutrinos/cooling.svg"
+  ]
+ },
  "projects/charm-neutrinos/cover": {
   "width": 1344,
   "height": 896,
@@ -131,6 +149,69 @@
    "projects/charm-neutrinos/cover-700.png",
    "projects/charm-neutrinos/cover-1344.avif",
    "projects/charm-neutrinos/cover-1344.png"
+  ]
+ },
+ "projects/charm-neutrinos/crosssections": {
+  "width": 672,
+  "height": 300,
+  "format": "svg",
+  "source": "d76b87e6bf2e",
+  "files": [
+   "projects/charm-neutrinos/crosssections.svg"
+  ]
+ },
+ "projects/charm-neutrinos/density": {
+  "width": 672,
+  "height": 330,
+  "format": "svg",
+  "source": "7e37ef9bcf2c",
+  "files": [
+   "projects/charm-neutrinos/density.svg"
+  ]
+ },
+ "projects/charm-neutrinos/disk": {
+  "width": 672,
+  "height": 370,
+  "format": "svg",
+  "source": "30373d155e89",
+  "files": [
+   "projects/charm-neutrinos/disk.svg"
+  ]
+ },
+ "projects/charm-neutrinos/fluence": {
+  "width": 672,
+  "height": 326,
+  "format": "svg",
+  "source": "733dd2c0890c",
+  "files": [
+   "projects/charm-neutrinos/fluence.svg"
+  ]
+ },
+ "projects/charm-neutrinos/lightcurve": {
+  "width": 672,
+  "height": 326,
+  "format": "svg",
+  "source": "400c12f76f13",
+  "files": [
+   "projects/charm-neutrinos/lightcurve.svg"
+  ]
+ },
+ "projects/charm-neutrinos/map": {
+  "width": 672,
+  "height": 380,
+  "format": "svg",
+  "source": "08f559f05d59",
+  "files": [
+   "projects/charm-neutrinos/map.svg"
+  ]
+ },
+ "projects/charm-neutrinos/scan": {
+  "width": 672,
+  "height": 300,
+  "format": "svg",
+  "source": "6c4c2975ac3e",
+  "files": [
+   "projects/charm-neutrinos/scan.svg"
   ]
  },
  "projects/numerical-fluids/cavity": {

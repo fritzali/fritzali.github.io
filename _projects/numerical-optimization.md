@@ -104,7 +104,7 @@ are avoided.
 The choice of the learning rate decides everything for plain gradient descent. Starting from three points, a tiny rate creeps along smoothly but has
 not converged after 100000 steps, while a large one overshoots and either oscillates across the valley or escapes it. A well tuned rate converges in about 430
 steps, and the line search reaches the same optimum in 43 steps without any tuning. All converged runs agree
-on {% include m.html tex="T = 14.96^{+0.12}_{-0.13} \, \mathrm{K}" %} and {% include m.html tex="\beta = 1.886 \pm 0.003" %} where the intervals come
+on {% include m.html tex="T = \smash{14.96^{+0.12}_{-0.13}} \, \mathrm{K}" %} and {% include m.html tex="\beta = 1.886 \pm 0.003" %} where the intervals come
 from the profile likelihood. The fit lands a little below the true values, because the uncertainties scale with the noisy measured intensities and
 thereby favor the low points.
 
@@ -118,7 +118,7 @@ approximation assumes
 {% include md.html tex="P(\theta) \propto \exp\left( -\frac{1}{2} (\theta - \mu)^\top \Sigma^{-1} (\theta - \mu) \right)" %}
 
 instead, with a covariance {% include m.html tex="\Sigma" %} estimated either from the inverse Fisher
-information {% include m.html tex="I(\theta) = E\left[ \nabla \ell \, \nabla \ell^\top \right] = -E[H_\ell]" %} with the log
+information {% include m.html tex="I(\theta) = \smash{E\left[ \nabla \ell \, \nabla \ell^\top \right]} = -E[H_\ell]" %} with the log
 posterior {% include m.html tex="\ell = \log P" %} or by integrating the posterior. For the well behaved dataset, the integrated covariance matches
 the posterior closely, while the Fisher matrix underestimates the spread of the spectral index.
 
