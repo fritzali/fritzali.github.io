@@ -24,8 +24,8 @@ to meet certain conditions:
 - **Large.** It holds {% include m.html tex="n \ell^3 \gg 1" %} particles for a number density {% include m.html tex="n" %} so that discreteness noise averages out over its volume.
 - **Collisional.** In a collisional fluid, it is much larger than the mean free path {% include m.html tex="\lambda" %} so that particles share local conditions through collisions.
 
-There are two ways to follow these elements. The Eulerian view divides space into fixed cells and records the rate of change
-{% include m.html tex="\partial Q / \partial t" %} of any quantity {% include m.html tex="Q" %} at a fixed position. The Lagrangian view moves along
+There are two ways to follow these elements. The Eulerian view divides space into fixed cells and records the rate of
+change {% include m.html tex="\partial Q / \partial t" %} of any quantity {% include m.html tex="Q" %} at a fixed position. The Lagrangian view moves along
 with each element and measures the rate {% include m.html tex="DQ / Dt" %} in its comoving frame instead. The convective derivative links the two by
 adding the transport with the flow velocity {% include m.html tex="u" %} to the local change:
 

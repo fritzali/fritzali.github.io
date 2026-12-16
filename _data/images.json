@@ -182,7 +182,7 @@
   "width": 672,
   "height": 326,
   "format": "svg",
-  "source": "733dd2c0890c",
+  "source": "13a82e6cb49f",
   "files": [
    "projects/charm-neutrinos/fluence.svg"
   ]
@@ -191,7 +191,7 @@
   "width": 672,
   "height": 326,
   "format": "svg",
-  "source": "400c12f76f13",
+  "source": "4bafd4dddf37",
   "files": [
    "projects/charm-neutrinos/lightcurve.svg"
   ]
@@ -455,7 +455,7 @@
   "width": 672,
   "height": 300,
   "format": "svg",
-  "source": "ef169311e56c",
+  "source": "43e8a4661669",
   "files": [
    "projects/pluto-accretion/agreement.svg"
   ]
@@ -473,7 +473,7 @@
   "width": 672,
   "height": 470,
   "format": "svg",
-  "source": "098c929e3ee8",
+  "source": "17d122e21646",
   "files": [
    "projects/pluto-accretion/compare-motion.avif",
    "projects/pluto-accretion/compare.svg"
@@ -512,9 +512,9 @@
  },
  "projects/pluto-accretion/early": {
   "width": 672,
-  "height": 260,
+  "height": 270,
   "format": "svg",
-  "source": "fadfde681332",
+  "source": "9f2ff40e407e",
   "files": [
    "projects/pluto-accretion/early.svg"
   ]
@@ -523,7 +523,7 @@
   "width": 672,
   "height": 300,
   "format": "svg",
-  "source": "571b9f4a2ad0",
+  "source": "7e7de5ba3c0d",
   "files": [
    "projects/pluto-accretion/heating.svg"
   ]
@@ -548,7 +548,7 @@
   "width": 672,
   "height": 330,
   "format": "svg",
-  "source": "8a377236947c",
+  "source": "be2603c6abc3",
   "files": [
    "projects/pluto-accretion/masses.svg"
   ]
@@ -557,7 +557,7 @@
   "width": 672,
   "height": 330,
   "format": "svg",
-  "source": "d6d35147e532",
+  "source": "0a162504b7d6",
   "files": [
    "projects/pluto-accretion/mdot.svg"
   ]
@@ -566,7 +566,7 @@
   "width": 672,
   "height": 300,
   "format": "svg",
-  "source": "7c776eb50473",
+  "source": "009f32fecae1",
   "files": [
    "projects/pluto-accretion/sigma.svg"
   ]
@@ -575,10 +575,26 @@
   "width": 672,
   "height": 300,
   "format": "svg",
-  "source": "c7b730cb2995",
+  "source": "5fbfa60bf4ae",
   "files": [
    "projects/pluto-accretion/speed.svg"
   ]
+ },
+ "projects/pluto-accretion/star": {
+  "width": 672,
+  "height": 416,
+  "format": "svg",
+  "source": "745b4cc83dc7",
+  "files": [
+   "projects/pluto-accretion/star-motion.avif",
+   "projects/pluto-accretion/star.svg"
+  ],
+  "motion": {
+   "width": 672,
+   "height": 416,
+   "density": "2.5",
+   "source": "2454dc840136"
+  }
  },
  "projects/pluto-accretion/thermal": {
   "width": 672,
@@ -591,9 +607,9 @@
  },
  "projects/pluto-accretion/validation": {
   "width": 672,
-  "height": 260,
+  "height": 470,
   "format": "svg",
-  "source": "e977f0484ead",
+  "source": "8aeee1e3c255",
   "files": [
    "projects/pluto-accretion/validation.svg"
   ]
