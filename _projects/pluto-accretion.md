@@ -282,7 +282,7 @@ steady once its viscosity follows its own pressure, and whether three dimensiona
 > where the gas thins out. A patch of five lines in two source files fixes this, and a short test confirms that the tracer then follows the gas
 > while all other variables stay exactly the same. The radiation setups also enabled consistent multifluid advection, which turns the fluxes of a
 > single tracer invalid once the fix is in place and has to be disabled. The classifier results above are unaffected, and future radiation runs
-> can again use the tracer. The fix is detailed in [README.md](https://github.com/fritzali/notes/tree/main/CAMK/PLUTO) and was reported to the
+> can again use the tracer. The fix is detailed [here](https://github.com/fritzali/notes/tree/main/CAMK/PLUTO) and was reported to the
 > PLUTO developers.
 
 [^1]: A. Mignone and others, *PLUTO: A Numerical Code for Computational Astrophysics*, The Astrophysical Journal Supplement Series, 2007
