@@ -276,14 +276,15 @@ laptop, research cloud credits, or a small development allocation, while even a 
 national or European system. At the end, the plan should show whether the waves and the stream survive realistic boundaries, whether the disk stays
 steady once its viscosity follows its own pressure, and whether three dimensional radiation magnetohydrodynamics is needed at all.
 
-> After the internship, I found why the tracer stops following the gas. With nonrelativistic radiation, PLUTO 4.4 restricts the hydrodynamic update
-> to the fluid variables, and since passive scalars are stored after the radiation variables, their fluxes are computed but never applied. The
-> conserved tracer density therefore keeps its initial value in every cell, so the tracer only changes as the density does and even rises above one
-> where the gas thins out. A patch of five lines in two source files fixes this, and a short test confirms that the tracer then follows the gas
-> while all other variables stay exactly the same. The radiation setups also enabled consistent multifluid advection, which turns the fluxes of a
-> single tracer invalid once the fix is in place and has to be disabled. The classifier results above are unaffected, and future radiation runs
-> can again use the tracer. The fix is detailed [here](https://github.com/fritzali/notes/tree/main/CAMK/PLUTO) and was reported to the
-> PLUTO developers.
+> After the internship, I found why the tracer stops following the gas. With nonrelativistic radiation, PLUTO 4.4 Patch 4 restricts the hydrodynamic
+> update to the fluid variables, and since passive scalars are stored after the radiation variables, their fluxes are computed but never applied.
+> The conserved tracer density therefore keeps its initial value in every cell, so the tracer only changes as the density does and even rises
+> above one where the gas thins out. A patch of five lines in two source files fixes this, and a short test confirms that the tracer then follows
+> the gas while all other variables stay exactly the same. The radiation setups also enabled consistent multifluid advection, which makes the fluxes
+> of a single tracer invalid once the fix is in place and has to be disabled. The disk gas supplied at the outer boundary also needs a corrected tracer
+> value. With these changes, a full high resolution run reaches nearly the same steady state as the classifier run above, only earlier. The classifier
+> results therefore hold, and future radiation runs can again use the tracer. The fix is detailed
+> [here](https://github.com/fritzali/notes/tree/main/CAMK/PLUTO) and was reported to the PLUTO developers.
 
 [^1]: A. Mignone and others, *PLUTO: A Numerical Code for Computational Astrophysics*, The Astrophysical Journal Supplement Series, 2007
 [^2]: N. I. Shakura, R. A. Sunyaev, *Black Holes in Binary Systems. Observational Appearance*, Astronomy and Astrophysics, 1973
