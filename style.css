@@ -926,7 +926,7 @@ ul.posts {
     left: 100%;
     bottom: 0;
     margin-left: 3pt;
-    color: var(--mu);
+    color: color-mix(in srgb, var(--fg) 40%, var(--mu));
     opacity: 0.7;
     font-size: 0.55rem;
     line-height: 1;
@@ -936,7 +936,7 @@ ul.posts {
 }
 
 .credit i {
-    color: color-mix(in srgb, var(--fg) 40%, var(--mu));
+    color: var(--mu);
 }
 
 .portrait img,
