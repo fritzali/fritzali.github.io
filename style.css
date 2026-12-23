@@ -630,6 +630,14 @@ body {
     border-radius: 4pt;
 }
 
+.credited {
+    display: block;
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
 .prose figure.float {
     float: right;
     width: 40%;
@@ -646,6 +654,7 @@ body {
 }
 
 .prose .gallery > div {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(var(--cols), 1fr);
     align-items: start;
@@ -906,9 +915,28 @@ ul.posts {
 }
 
 .portrait {
+    position: relative;
     float: right;
     width: 11rem;
     margin: 6pt 0 12pt 24pt;
+}
+
+.credit {
+    position: absolute;
+    left: 100%;
+    bottom: 0;
+    margin-left: 3pt;
+    color: var(--mu);
+    opacity: 0.7;
+    font-size: 0.55rem;
+    line-height: 1;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);    /* read upward from the bottom corner */
+}
+
+.credit i {
+    color: color-mix(in srgb, var(--fg) 40%, var(--mu));
 }
 
 .portrait img,

@@ -1,6 +1,8 @@
 <figure{% if include.float %} class='float'{% endif %}>
 {%- assign fsizes = nil -%}{%- if include.float -%}{%- assign fsizes = '(max-width: 680px) calc(100vw - 24pt), min(17rem, 28vw)' -%}{%- endif -%}
+{%- if include.credit -%}<span class='credited'>{%- endif -%}
 {%- include picture.html src=include.src alt=include.alt sizes=fsizes -%}
+{%- if include.credit -%}{%- include credit.html credit=include.credit -%}</span>{%- endif -%}
 {%- if include.caption -%}
 <figcaption>{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
 {%- endif -%}

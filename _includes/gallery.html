@@ -9,6 +9,7 @@
 {%- assign gsizes = '(max-width: 680px) calc((100vw - 24pt) / ' | append: narrow | append: '), calc(min(42rem, 70vw) / ' | append: cols | append: ')' -%}
 <figure class='gallery' style='--cols: {{ cols }}; --narrow: {{ narrow }}'><div>
 {%- for s in srcs -%}{%- assign p = s | strip -%}{%- assign a = alts[forloop.index0] | default: alts.last | strip -%}{%- include picture.html src=p alt=a sizes=gsizes -%}{%- endfor -%}
+{%- if include.credit -%}{%- include credit.html credit=include.credit -%}{%- endif -%}
 </div>
 {%- if include.caption -%}
 <figcaption>{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>

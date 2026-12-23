@@ -3,10 +3,11 @@ title: About
 description: My current work, earlier projects, research interests, future plans, and life beyond physics.
 main_class: prose
 image: portrait/about
+credit: Ana Cecilia Luis Ramirez
 ---
 
 <header class='portrait-header'>
-    <div class='portrait'>{% if page.image %}{% include picture.html src=page.image alt='Portrait of Fritz Ali Agildere' sizes='11rem' %}{% else %}<span class='placeholder'></span>{% endif %}</div>
+    <div class='portrait'>{% if page.image %}{% include picture.html src=page.image alt='Portrait of Fritz Ali Agildere' sizes='11rem' %}{% else %}<span class='placeholder'></span>{% endif %}{% if page.credit %}{% include credit.html credit=page.credit %}{% endif %}</div>
     <h2>About</h2>
 </header>
 

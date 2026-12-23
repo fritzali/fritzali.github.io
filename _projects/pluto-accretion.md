@@ -272,8 +272,8 @@ neither changes much. Three dimensional runs become necessary only if these stru
 magnetic fields.
 
 A [scaling test](https://github.com/fritzali/notes/tree/main/CAMK/PLUTO/Scaling_Test) of the HR run shows that the two dimensional plan fits a
-laptop, research cloud credits, or a small development allocation, while even a coarse three dimensional run would need a dedicated allocation on a
-national or European system. At the end, the plan should show whether the waves and the stream survive realistic boundaries, whether the disk stays
+laptop, research cloud credits, or a small development allocation, while even a coarse three dimensional run would need a dedicated allocation
+on a national system. At the end, the plan should show whether the waves and the stream survive realistic boundaries, whether the disk stays
 steady once its viscosity follows its own pressure, and whether three dimensional radiation magnetohydrodynamics is needed at all.
 
 > After the internship, I found why the tracer stops following the gas. With nonrelativistic radiation, PLUTO 4.4 Patch 4 restricts the hydrodynamic
